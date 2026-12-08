@@ -2,16 +2,10 @@
  * Pure helpers for bulk settlement (issue #31).
  *
  * The decimal-7 ↔ stroops conversion helpers (`toStroops`, `fromStroops`)
- * are inlined here intentionally. The project's `src/lib/split.ts` stroops
- * utilities only ship on feature branches not yet merged to `main`, so
- * depending on `./split` would break this module against a clean main
- * checkout. The helpers are small and keep the bulk-settlement commit
- * self-contained on `origin/main`.
- *
- * TODO(syncpay-api): remove the inlined stroops helpers and re-import
- * from `./split` once src/lib/split.ts (or a more dedicated stroops util)
- * lands on main. Drift between this copy and split.ts will silently break
- * the bulk path.
+ * are inlined here intentionally so this module stays dependency-free and
+ * unit-testable in isolation. Consolidating them with `./split` is tracked
+ * as RF-03 in BACKLOG.md; keep the two copies in sync until then, because
+ * drift between them would silently break the bulk path.
  *
  * Kept dependency-free (no React, no network) so each rule can be exercised
  * by a Vitest unit test in isolation.
