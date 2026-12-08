@@ -35,6 +35,7 @@
 * [Environment Variables](developer-guide/environment-variables.md)
 * [SDK Reference](developer-guide/sdk-reference.md)
 * [API Reference](developer-guide/api-reference.md)
+* [Rebrand Checklist](REBRAND.md)
 
 ## Contributing
 
