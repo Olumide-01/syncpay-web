@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
-import { Search, Plus, LayoutDashboard, Users, Banknote, History, Settings, Wallet, ArrowRight } from "lucide-react";
+import { Search, LayoutDashboard, Users, Banknote, History, Settings, ArrowRight } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { usePathname, useRouter } from "next/navigation";
-import { useAuth } from "@/lib/auth-store";
-import { toast } from "sonner";
 import type { NAV } from "@/components/app-shell";
 
 export interface CommandPaletteProps {
@@ -30,13 +27,6 @@ const NAV_ITEMS: NavTarget[] = [
   { href: "/settings", label: "Settings", icon: Settings, category: "Navigate" },
 ];
 
-const NEW_EXPENSE_ITEM: NavTarget = {
-  href: "/new-expense",
-  label: "New Expense",
-  icon: Plus,
-  category: "Action",
-};
-
 function isInputModifierKey(e: KeyboardEvent): boolean {
   return (e.metaKey || e.ctrlKey) || e.key === "Escape";
 }
@@ -54,7 +44,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const { user } = useAuth();
 
   const filteredItems = useMemo(() => {
     if (!query.trim()) return NAV_ITEMS;
@@ -83,12 +72,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   }, [allItems]);
 
   useEffect(() => {
-    if (open) {
-      const frame = requestAnimationFrame(() => {
-        inputRef.current?.focus();
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    if (open) inputRef.current?.focus();
   }, [open]);
 
   useEffect(() => {
@@ -98,13 +82,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const handleGlobalKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (isTypingInInput(e)) return;
-
-      if (e.key === "n" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        e.stopPropagation();
-        toast.info("New expense coming soon");
-        return;
-      }
 
       if (e.key === "Tab" || e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -124,13 +101,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         e.stopPropagation();
         const flatItems = allItems;
         if (flatItems[selectedIndex]) {
-          const item = flatItems[selectedIndex];
-          if (item.href === "/new-expense") {
-            toast.info("New expense coming soon");
-            onClose();
-            return;
-          }
-          router.push(item.href);
+          router.push(flatItems[selectedIndex].href);
           onClose();
         }
         return;
@@ -146,11 +117,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   const handleItemClick = useCallback(
     (item: NavTarget) => {
-      if (item.href === "/new-expense") {
-        toast.info("New expense coming soon");
-        onClose();
-        return;
-      }
       router.push(item.href);
       onClose();
     },
@@ -215,25 +181,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           ))}
         </div>
 
-        <div className="mt-4 pt-3 border-t-2 border-ink flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Badge tone="butter" className="text-[9px]">
-              <kbd>Tab</kbd> Navigate
-            </Badge>
-            <Badge tone="butter" className="text-[9px]">
-              <kbd>Enter</kbd> Open
-            </Badge>
-          </div>
-          {user && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => handleItemClick(NEW_EXPENSE_ITEM)}
-              className="text-[10px]"
-            >
-              <Plus className="mr-1 h-3 w-3" /> New Expense
-            </Button>
-          )}
+        <div className="mt-4 pt-3 border-t-2 border-ink flex items-center gap-3">
+          <Badge tone="butter" className="text-[9px]">
+            <kbd>Tab</kbd> Navigate
+          </Badge>
+          <Badge tone="butter" className="text-[9px]">
+            <kbd>Enter</kbd> Open
+          </Badge>
         </div>
       </div>
     </Dialog>

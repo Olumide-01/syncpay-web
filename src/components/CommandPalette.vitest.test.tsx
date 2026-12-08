@@ -110,6 +110,8 @@ describe("CommandPalette", () => {
 
   it("navigates on Enter when input is not focused", () => {
     renderCommandPalette();
+    const input = screen.getByLabelText(/search navigation/i) as HTMLInputElement;
+    input.blur();
     triggerKey("Enter");
     expect(mockPush).toHaveBeenCalledWith("/dashboard");
   });
