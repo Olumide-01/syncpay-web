@@ -54,7 +54,7 @@ export function InviteDialog({
 
   async function shareInvite() {
     if (!shareUrl || typeof navigator === "undefined" || !navigator.share) return;
-    await navigator.share({ title: "Join my MergePay group", url: shareUrl });
+    await navigator.share({ title: "Join my SyncPay group", url: shareUrl });
   }
 
   return (

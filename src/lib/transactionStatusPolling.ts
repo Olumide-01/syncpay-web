@@ -2,7 +2,7 @@
  * Transaction status polling helper for pending Stellar settlement submissions.
  *
  * Implements exponential backoff with jitter to track final ledger inclusion
- * of transactions on the Stellar network (via Horizon or Mergepay API backend)
+ * of transactions on the Stellar network (via Horizon or SyncPay API backend)
  * and dispatches user notifications via `sonner`.
  *
  * @module lib/transactionStatusPolling

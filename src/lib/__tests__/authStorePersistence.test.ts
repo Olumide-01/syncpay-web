@@ -10,7 +10,7 @@ import type { User } from "../types";
  * the bytes the app writes to the browser.
  */
 
-const STORAGE_KEY = "mergepay.token";
+const STORAGE_KEY = "syncpay.token";
 
 class MemoryStorage {
   private map = new Map<string, string>();

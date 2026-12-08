@@ -1,6 +1,6 @@
 # Stellar Integration Overview
 
-Every Stellar primitive Mergepay uses, and exactly where:
+Every Stellar primitive SyncPay uses, and exactly where:
 
 | Primitive | Used for | Where in the code |
 |---|---|---|
@@ -21,7 +21,7 @@ behalf.
 ## Network and configuration
 
 The network is set by `STELLAR_NETWORK`, which defaults to `public`
-(mainnet) in both `mergepay-api` (`src/config.ts`) and `mergepay-web`
+(mainnet) in both `syncpay-api` (`src/config.ts`) and `syncpay-web`
 (`src/lib/constants.ts`). Set it to `testnet` for a no-real-money dry run;
 that switches the network passphrase, the Horizon URL, and the
 stellar.expert explorer links together. Transactions are built with a

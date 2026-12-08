@@ -77,7 +77,7 @@ function makeSettlement(overrides: Partial<Settlement> = {}): Settlement {
   };
 }
 
-const createObjectURL = vi.fn(() => "blob:mergepay-statement");
+const createObjectURL = vi.fn(() => "blob:syncpay-statement");
 const revokeObjectURL = vi.fn();
 let clickSpy: MockInstance;
 
@@ -184,7 +184,7 @@ describe("ExportGroupStatementButton (#377)", () => {
     // Every record keeps its header.
     expect(csv.split("\n")[0]).toBeTruthy();
 
-    expect(revokeObjectURL).toHaveBeenCalledWith("blob:mergepay-statement");
+    expect(revokeObjectURL).toHaveBeenCalledWith("blob:syncpay-statement");
     clickSpy.mockRestore();
   });
 

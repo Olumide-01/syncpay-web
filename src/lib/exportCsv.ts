@@ -95,7 +95,7 @@ export function buildTransactionHistoryCsv(
 
 export function buildTransactionHistoryFilename(groupId: string): string {
   const date = new Date().toISOString().slice(0, 10);
-  return `mergepay-history-${groupId}-${date}.csv`;
+  return `syncpay-history-${groupId}-${date}.csv`;
 }
 
 export function exportTransactionHistoryCsv(

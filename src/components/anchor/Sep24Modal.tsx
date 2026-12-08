@@ -12,7 +12,7 @@
  *   2. Start a session (`POST /anchors/deposit` | `/anchors/withdraw`), which
  *      returns the SEP-24 session plus a SEP-10 challenge from the anchor.
  *   3. Sign the challenge in the user's wallet (Freighter) — the private key
- *      never touches Mergepay.
+ *      never touches SyncPay.
  *   4. Exchange the signed challenge for the anchor's interactive URL
  *      (`POST /anchors/sessions/:id/complete`).
  *   5. Orchestrate the hosted UI securely: embed the HTTPS URL in a sandboxed
@@ -102,7 +102,7 @@ export function openAnchorPopup(url: string): Window | null {
   if (typeof window === "undefined") return null;
   return window.open(
     url,
-    "mergepay-sep24-anchor",
+    "syncpay-sep24-anchor",
     "noopener,noreferrer,width=480,height=760"
   );
 }

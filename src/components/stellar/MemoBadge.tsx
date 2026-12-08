@@ -4,7 +4,7 @@
  * MemoBadge (#373)
  *
  * Compact, accessible badge that inspects a Stellar transaction memo against
- * the Mergepay `MP:<code>` reconciliation convention and renders a clear
+ * the SyncPay `MP:<code>` reconciliation convention and renders a clear
  * visual distinction between valid, missing, malformed, over-long, and
  * deviating memos.
  *

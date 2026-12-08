@@ -143,7 +143,7 @@ export function TreasuryPanel({
           {info.data && isMisconfigured && (
             <div className="rounded-xl border-2 border-flamingo bg-flamingo-pale px-4 py-3 text-xs">
               ⚠ Treasury misconfigured: on-chain thresholds require{" "}
-              {info.data.thresholds.med} signers, but Mergepay expects{" "}
+              {info.data.thresholds.med} signers, but SyncPay expects{" "}
               {group.treasuryRequiredSigners}. Update signer weights &amp; thresholds
               in your wallet.
             </div>
@@ -399,7 +399,7 @@ function EnableTreasuryDialog({
       <form onSubmit={submit} className="space-y-4">
         <div className="rounded-xl border-2 border-ink bg-butter-pale px-4 py-3 text-xs">
           Create a dedicated Stellar account in your wallet for the group, then
-          paste its <strong>public key</strong> here. Mergepay never stores
+          paste its <strong>public key</strong> here. SyncPay never stores
           private keys — it only builds transactions for signers to approve.
         </div>
         <div>

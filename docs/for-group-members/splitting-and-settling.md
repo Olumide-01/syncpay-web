@@ -6,7 +6,7 @@ enforces each rule and rejects anything that doesn't add up):
 
 - **Equal** (`equal`) — the amount divides evenly across selected
   members. Stellar amounts carry 7 decimal places, so an amount that
-  doesn't divide cleanly leaves a remainder of a few stroops; Mergepay
+  doesn't divide cleanly leaves a remainder of a few stroops; SyncPay
   gives that remainder to the first participant so the shares sum to the
   total exactly, to the stroop.
 - **Custom** (`custom`) — you type what each person owes. The amounts

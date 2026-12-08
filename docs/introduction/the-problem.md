@@ -13,7 +13,7 @@ sets of fees, and multi-day settlement times if anyone uses a bank
 transfer. A $30 Uber split can cost more in wire fees than the debt
 itself to actually collect from someone abroad.
 
-Mergepay closes both gaps with one primitive: a Stellar payment. It's
+SyncPay closes both gaps with one primitive: a Stellar payment. It's
 borderless by default, settles in a few seconds regardless of where
 either party is, and the on-chain transaction hash is the receipt — no
 "did you actually pay?" thread.
@@ -21,7 +21,7 @@ either party is, and the on-chain transaction hash is the receipt — no
 ## Why this hasn't been the default already
 
 Moving real money needs custody, compliance, and payment-rail
-integrations — expensive to build and a liability to hold. Mergepay sidesteps
+integrations — expensive to build and a liability to hold. SyncPay sidesteps
 custody entirely: it never holds anyone's funds or keys. It builds a
 payment, hands it to the user's wallet to sign, checks the signature
 matches what it built, and submits it. The value moves directly between

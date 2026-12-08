@@ -3,14 +3,14 @@
  *
  * On-chain settlements rely on specific memo formats (`MP:<code>`) to
  * reconcile payments automatically. This module enforces Stellar ledger
- * constraints and provides a builder for the Mergepay memo convention.
+ * constraints and provides a builder for the SyncPay memo convention.
  *
  * Stellar memo rules (text type):
  *  - Maximum 28 bytes (UTF-8 encoded)
  *  - No null bytes
  *  - No control characters (U+0000–U+001F, U+007F–U+009F)
  *
- * Mergepay convention:
+ * SyncPay convention:
  *  - Prefix: `MP:` (3 bytes)
  *  - Short code: user-facing reconciliation identifier (e.g. `dinner-8f3a`)
  *  - Total must stay within the 28-byte Stellar text memo limit
@@ -61,7 +61,7 @@ export function generateShortCode(label: string, amount: string): string {
 /** Maximum byte length for a Stellar text memo (28 bytes). */
 export const STELLAR_MEMO_MAX_BYTES = 28;
 
-/** Bytes occupied by the Mergepay prefix (`MP:`). */
+/** Bytes occupied by the SyncPay prefix (`MP:`). */
 export const PREFIX_BYTES = new TextEncoder().encode(SETTLEMENT_MEMO_PREFIX)
   .length;
 
@@ -93,7 +93,7 @@ export interface MemoBreakdown {
   maxLength: number;
   /** Byte budget remaining after the current memo. */
   remainingBytes: number;
-  /** Whether the memo conforms to the Mergepay `MP:` convention. */
+  /** Whether the memo conforms to the SyncPay `MP:` convention. */
   conformsToConvention: boolean;
   /** Warnings (e.g. manual edits that deviate from the required code). */
   warnings: string[];
@@ -191,7 +191,7 @@ export function validateShortCode(
 // ---------------------------------------------------------------------------
 
 /**
- * Build a Mergepay settlement memo from a short code.
+ * Build a SyncPay settlement memo from a short code.
  *
  * Returns `null` when the input is invalid — callers should use
  * `validateShortCode` to get a specific error message before calling this.
@@ -242,7 +242,7 @@ export function breakdownMemo(
 
   if (!conformsToConvention) {
     warnings.push(
-      `Memo does not start with the Mergepay prefix "${SETTLEMENT_MEMO_PREFIX}". Reconciliation may fail.`
+      `Memo does not start with the SyncPay prefix "${SETTLEMENT_MEMO_PREFIX}". Reconciliation may fail.`
     );
   }
 
@@ -339,11 +339,11 @@ export const stellarTextMemoSchema = z
   });
 
 /**
- * Zod schema for validating Mergepay structured settlement memos (`MP:<code>`).
+ * Zod schema for validating SyncPay structured settlement memos (`MP:<code>`).
  */
-export const mergepaySettlementMemoSchema = stellarTextMemoSchema
+export const syncpaySettlementMemoSchema = stellarTextMemoSchema
   .refine((val) => val.startsWith(SETTLEMENT_MEMO_PREFIX), {
-    message: `Memo must start with the Mergepay prefix "${SETTLEMENT_MEMO_PREFIX}".`,
+    message: `Memo must start with the SyncPay prefix "${SETTLEMENT_MEMO_PREFIX}".`,
   })
   .refine(
     (val) => {
@@ -403,7 +403,7 @@ export interface ExtractedExpenseReference {
 }
 
 /**
- * Extract expense reference details (slug and hash suffix) from a Mergepay memo.
+ * Extract expense reference details (slug and hash suffix) from a SyncPay memo.
  *
  * @param rawMemo Full memo string (e.g., "MP:dinner-8f3a")
  */
@@ -546,7 +546,7 @@ export interface ExpenseMemoSource {
   amount?: string | number | null;
 }
 
-/** Strip the Mergepay prefix so a full memo can be treated as a short code. */
+/** Strip the SyncPay prefix so a full memo can be treated as a short code. */
 function withoutSettlementPrefix(memo: string): string {
   return memo.startsWith(SETTLEMENT_MEMO_PREFIX)
     ? memo.slice(PREFIX_BYTES)
@@ -591,7 +591,7 @@ export function formatExpenseMemo(
 
 export interface ExpenseMemoParseResult {
   valid: boolean;
-  /** `"MP:"` when the memo carries the Mergepay prefix. */
+  /** `"MP:"` when the memo carries the SyncPay prefix. */
   prefix?: string;
   /** Reconciliation code portion after the prefix. */
   shortCode?: string;
@@ -636,7 +636,7 @@ export function parseExpenseMemo(
     return {
       valid: false,
       byteLength,
-      error: `Memo must start with the Mergepay prefix "${SETTLEMENT_MEMO_PREFIX}".`,
+      error: `Memo must start with the SyncPay prefix "${SETTLEMENT_MEMO_PREFIX}".`,
     };
   }
 

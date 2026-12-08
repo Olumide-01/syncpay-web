@@ -1,13 +1,13 @@
 # Security Policy
 
-Mergepay-web is the frontend for [Mergepay](https://github.com/mergepay/mergepay-web),
+SyncPay-web is the frontend for [SyncPay](https://github.com/syncpay/syncpay-web),
 a Stellar-native group settlement app. This document covers the reporting process and
 what is considered in scope for **this repository only**. For API/backend issues, use
-the security policy in [`mergepay-api`](https://github.com/mergepay/mergepay-api).
+the security policy in [`syncpay-api`](https://github.com/syncpay/syncpay-api).
 
 ## Supported versions
 
-Only the `main` branch is supported. Mergepay is testnet-focused and pre-1.0; there
+Only the `main` branch is supported. SyncPay is testnet-focused and pre-1.0; there
 are no long-term support branches or backports. Security fixes land on `main` and
 are picked up by the next Vercel deployment.
 
@@ -19,7 +19,7 @@ are picked up by the next Vercel deployment.
 
 ## Audit status
 
-Mergepay-web is **unaudited**. It targets Stellar **testnet** by default. Using it
+SyncPay-web is **unaudited**. It targets Stellar **testnet** by default. Using it
 against mainnet is at your own risk — keys never leave your wallet, but the app is
 early-stage software and has not been reviewed by a third party.
 
@@ -57,9 +57,9 @@ Please report vulnerabilities in any of these areas:
 - **Vulnerabilities in Freighter itself**, or in any other browser wallet
   extension. Report those upstream to
   [`stellar/freighter`](https://github.com/stellar/freighter).
-- **Vulnerabilities in `mergepay-api`** (auth, SEP-10 challenge issuance, XDR
+- **Vulnerabilities in `syncpay-api`** (auth, SEP-10 challenge issuance, XDR
   construction, Horizon submission, DB, rate limiting). Please open a report on
-  [`mergepay-api`](https://github.com/mergepay/mergepay-api) instead — that repo
+  [`syncpay-api`](https://github.com/syncpay/syncpay-api) instead — that repo
   has its own security policy.
 - **Vulnerabilities in the Stellar network, Horizon, SDF anchors, or public
   RPC providers.**
@@ -75,7 +75,7 @@ Please report vulnerabilities in any of these areas:
 **Please do not open a public GitHub Issue for a live vulnerability.**
 
 Use GitHub's private vulnerability reporting:
-[**Report a vulnerability**](https://github.com/mergepay/mergepay-web/security/advisories/new).
+[**Report a vulnerability**](https://github.com/syncpay/syncpay-web/security/advisories/new).
 
 Include:
 

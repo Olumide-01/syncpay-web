@@ -459,7 +459,7 @@ test.describe("landing page and unauthenticated shell", () => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /mergepay/i
+      /syncpay/i
     );
     const header = page.locator("header").first();
     await expect(header).toBeVisible();

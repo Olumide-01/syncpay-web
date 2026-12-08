@@ -1,10 +1,10 @@
 # Table of contents
 
-* [Mergepay Docs](README.md)
+* [SyncPay Docs](README.md)
 
 ## Introduction
 
-* [What is Mergepay](introduction/what-is-mergepay.md)
+* [What is SyncPay](introduction/what-is-syncpay.md)
 * [The Problem](introduction/the-problem.md)
 * [How It Works](introduction/how-it-works.md)
 

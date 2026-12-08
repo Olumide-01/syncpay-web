@@ -87,10 +87,10 @@ describe("InviteMemberModal", () => {
 
   it("prefers the API link when it is a safe http(s) URL", async () => {
     await generateInvite(
-      makeInvite({ url: "https://mergepay.app/i/ABCD1234" })
+      makeInvite({ url: "https://syncpay.app/i/ABCD1234" })
     );
     const link = screen.getByLabelText(/share link/i) as HTMLInputElement;
-    expect(link.value).toBe("https://mergepay.app/i/ABCD1234");
+    expect(link.value).toBe("https://syncpay.app/i/ABCD1234");
   });
 
   it("ignores an unsafe API link and falls back to the locally built deep link", async () => {

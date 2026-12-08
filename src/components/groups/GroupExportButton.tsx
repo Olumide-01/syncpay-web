@@ -32,7 +32,7 @@ export function GroupExportButton({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `mergepay-group-${groupId}-statement.csv`;
+      a.download = `syncpay-group-${groupId}-statement.csv`;
       a.click();
       URL.revokeObjectURL(url);
       toast.success("Group statement exported as CSV");
@@ -42,7 +42,7 @@ export function GroupExportButton({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `mergepay-group-${groupId}-statement.json`;
+      a.download = `syncpay-group-${groupId}-statement.json`;
       a.click();
       URL.revokeObjectURL(url);
       toast.success("Group statement exported as JSON");

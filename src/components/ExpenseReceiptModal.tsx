@@ -48,7 +48,7 @@ function buildExpenseLink(expense: Expense): string {
  */
 function buildReceiptPayload(expense: Expense): string {
   const payload: Record<string, unknown> = {
-    type: "mergepay_expense",
+    type: "syncpay_expense",
     id: expense.id,
     title: expense.title,
     amount: expense.amount,

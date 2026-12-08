@@ -10,7 +10,7 @@
  * Freighter signature flow and optimistically updates the widget before the
  * transaction is confirmed on-chain.
  *
- * Private keys never touch Mergepay: the changeTrust transaction is built
+ * Private keys never touch SyncPay: the changeTrust transaction is built
  * here, signed in Freighter, and only the signed envelope is submitted to
  * the configured Horizon endpoint.
  */

@@ -76,7 +76,7 @@ describe("exportCsv utility", () => {
 
   it("generates filename with group id and date", () => {
     const fn = buildTransactionHistoryFilename("group-123");
-    assert.ok(fn.startsWith("mergepay-history-group-123-"));
+    assert.ok(fn.startsWith("syncpay-history-group-123-"));
     assert.ok(fn.endsWith(".csv"));
   });
 });

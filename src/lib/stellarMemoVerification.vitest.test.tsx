@@ -1,17 +1,17 @@
 import React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { validateMergepayMemo } from "./validations/memo";
+import { validateSyncPayMemo } from "./validations/memo";
 import { MemoVerificationBadge } from "@/components/ui/MemoVerificationBadge";
 
 const VALID_TX_HASH = "b".repeat(64);
 
 describe("Stellar settlement memo verification helper (#603)", () => {
   it("accepts MP:<code> memos up to 28 UTF-8 bytes and rejects oversized or unprefixed memos", () => {
-    expect(validateMergepayMemo("MP:401281458", { required: true }).valid).toBe(true);
-    expect(validateMergepayMemo(`MP:${"a".repeat(25)}`, { required: true }).valid).toBe(true);
-    expect(validateMergepayMemo(`MP:${"a".repeat(26)}`, { required: true }).valid).toBe(false);
-    expect(validateMergepayMemo("401281458", { required: true }).valid).toBe(false);
+    expect(validateSyncPayMemo("MP:401281458", { required: true }).valid).toBe(true);
+    expect(validateSyncPayMemo(`MP:${"a".repeat(25)}`, { required: true }).valid).toBe(true);
+    expect(validateSyncPayMemo(`MP:${"a".repeat(26)}`, { required: true }).valid).toBe(false);
+    expect(validateSyncPayMemo("401281458", { required: true }).valid).toBe(false);
   });
 
   it("renders verified memo badge and network-aware Stellar Expert link", () => {

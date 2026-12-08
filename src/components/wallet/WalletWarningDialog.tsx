@@ -94,7 +94,7 @@ export function WalletWarningDialog({
   } else if (isRejected) {
     title = "Connection Request Declined";
     description =
-      "The connection request was declined or cancelled in Freighter. To access your Mergepay account, please grant access when prompted.";
+      "The connection request was declined or cancelled in Freighter. To access your SyncPay account, please grant access when prompted.";
     badgeToneClass = "bg-tangerine text-ink";
     icon = <ShieldAlert className="h-6 w-6 text-ink" />;
   }

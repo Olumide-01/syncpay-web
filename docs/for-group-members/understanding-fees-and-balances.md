@@ -2,7 +2,7 @@
 
 **Fees you pay:** the Stellar network fee only (see
 [Economic Model](../protocol/economic-model.md) — a settlement is built at
-200 stroops, a fraction of a US cent). Mergepay itself charges nothing and
+200 stroops, a fraction of a US cent). SyncPay itself charges nothing and
 takes no cut of the amount you send.
 
 **Why your balance sometimes doesn't match "what I think I owe."** The

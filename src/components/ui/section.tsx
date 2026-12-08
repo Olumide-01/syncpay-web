@@ -146,7 +146,7 @@ export class SectionBoundary extends Component<BoundaryProps, BoundaryState> {
   componentDidCatch(error: Error, info: ErrorInfo) {
     if (process.env.NODE_ENV !== "production") {
       // eslint-disable-next-line no-console
-      console.error(`[mergepay] ${this.props.subject} failed to render`, error, info);
+      console.error(`[syncpay] ${this.props.subject} failed to render`, error, info);
     }
   }
 

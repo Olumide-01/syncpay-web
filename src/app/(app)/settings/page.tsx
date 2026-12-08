@@ -57,7 +57,7 @@ export default function SettingsPage() {
     <>
       <PageHeader
         title="Settings"
-        description="Your Mergepay profile and Stellar identity."
+        description="Your SyncPay profile and Stellar identity."
       />
 
       <div className="grid gap-6 md:grid-cols-5">
@@ -132,8 +132,8 @@ export default function SettingsPage() {
               </a>
             )}
             <p className="text-xs text-ink/50">
-              Your public key is your Mergepay identity. Authentication uses
-              SEP-10 — Mergepay never sees your secret key.
+              Your public key is your SyncPay identity. Authentication uses
+              SEP-10 — SyncPay never sees your secret key.
             </p>
           </CardContent>
         </Card>

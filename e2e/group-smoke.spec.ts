@@ -204,11 +204,11 @@ function sessionToken(userId: string): string {
 }
 
 /**
- * A minimal, in-process MergePay API: groups, invites, membership, expenses and
+ * A minimal, in-process SyncPay API: groups, invites, membership, expenses and
  * the balances derived from them. Only the endpoints this journey touches are
  * implemented; anything else is recorded in `unexpected` and answered 404.
  */
-class FakeMergePayApi {
+class FakeSyncPayApi {
   private readonly groups = new Map<string, GroupRecord>();
   private readonly invites = new Map<string, InviteRecord>();
   private sequence = 0;
@@ -645,7 +645,7 @@ async function mockFreighter(page: Page, publicKey: string): Promise<void> {
 async function connectWallet(page: Page): Promise<void> {
   await page.getByTestId("login-connect").click();
   // `/dashboard` normally, or the invite this context arrived on — see
-  // `mergepay.pendingInvite` in the visitor leg below.
+  // `syncpay.pendingInvite` in the visitor leg below.
   await expect(page).toHaveURL(/\/(?:dashboard|join\/[\w-]+)$/);
 }
 
@@ -693,7 +693,7 @@ async function mockHorizon(page: Page): Promise<void> {
 /** Put one context's user behind the shared fake. */
 async function mountJourney(
   page: Page,
-  api: FakeMergePayApi,
+  api: FakeSyncPayApi,
   user: FakeUser
 ): Promise<void> {
   await mockFreighter(page, user.stellarPublicKey);
@@ -735,7 +735,7 @@ test.describe("group smoke journey", () => {
     page,
     browser,
   }) => {
-    const api = new FakeMergePayApi();
+    const api = new FakeSyncPayApi();
     await mountJourney(page, api, ALICE);
 
     const errors = watchForErrors(page);
@@ -815,7 +815,7 @@ test.describe("group smoke journey", () => {
     await visitorPage.goto(`/join/${invite.code}`);
     // An invitee arrives cold, with no session — which is what following a
     // shared link actually means. The `/join` page parks the code in
-    // `mergepay.pendingInvite` and sends the visitor to `/login` by itself, and
+    // `syncpay.pendingInvite` and sends the visitor to `/login` by itself, and
     // signing in hands them straight back to the link they were given. Waiting
     // for that redirect is the step that matters: navigating to `/login` early
     // would abandon the park and land Bob on a dashboard he never asked for.

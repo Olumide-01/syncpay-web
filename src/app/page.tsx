@@ -63,7 +63,7 @@ function Nav() {
           <a href="#features" className="hover:text-grape transition-colors">Features</a>
           <a href="#stellar" className="hover:text-grape transition-colors">Stellar</a>
           <a
-            href="https://github.com/mergepay/mergepay-web"
+            href="https://github.com/syncpay/syncpay-web"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 hover:text-grape transition-colors"
@@ -95,7 +95,7 @@ function Hero() {
             <Sparkles className="h-4 w-4" /> Stellar-native settlement
           </span>
           <h1 className="mt-5 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl">
-            Mergepay.
+            SyncPay.
             <br />
             Split bills,{" "}
             <span className="text-grape">settle</span> on{" "}
@@ -117,7 +117,7 @@ function Hero() {
             </span>
           </h1>
           <p className="mt-6 max-w-md text-lg text-ink/70">
-            Mergepay turns shared spending into transparent, auditable, low-fee
+            SyncPay turns shared spending into transparent, auditable, low-fee
             on-chain payments for friends, roommates, trips, and small
             communities.
           </p>
@@ -218,7 +218,7 @@ function HowItWorks() {
     {
       icon: <Receipt className="h-7 w-7" />,
       title: "Add the expense",
-      body: "One person pays the merchant. Log it, pick equal, custom, or percentage split — Mergepay does the math.",
+      body: "One person pays the merchant. Log it, pick equal, custom, or percentage split — SyncPay does the math.",
       tone: "bg-tangerine text-ink",
     },
     {
@@ -297,7 +297,7 @@ function Features() {
     {
       icon: <ShieldCheck className="h-6 w-6" />,
       title: "Non-custodial",
-      body: "Your keys stay in your wallet. Mergepay only ever builds transactions for you to sign.",
+      body: "Your keys stay in your wallet. SyncPay only ever builds transactions for you to sign.",
       tone: "bg-aqua-pale",
     },
     {
@@ -311,7 +311,7 @@ function Features() {
     <section id="features" className="grid-bg border-y-3 border-ink py-20">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
-          kicker="Why Mergepay"
+          kicker="Why SyncPay"
           title="More than who-owes-who. Real settlement, fully traceable."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -464,7 +464,7 @@ function CTA() {
         </p>
         <Link href="/login" className="relative mt-8 inline-block">
           <Button size="lg" variant="lime">
-            <Wallet className="h-5 w-5" /> Launch Mergepay
+            <Wallet className="h-5 w-5" /> Launch SyncPay
           </Button>
         </Link>
       </motion.div>
@@ -478,12 +478,12 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 md:flex-row">
         <Logo className="[&_span]:text-paper [&_.text-grape]:text-grape-light" />
         <p className="max-w-sm text-center text-xs text-paper/60 md:text-left">
-          Mergepay is a Stellar-native group settlement app. Open-source public
+          SyncPay is a Stellar-native group settlement app. Open-source public
           good — built for friends, roommates, and small communities.
         </p>
         <div className="flex items-center gap-4 font-display text-xs uppercase tracking-widest">
           <a
-            href="https://github.com/mergepay/mergepay-web"
+            href="https://github.com/syncpay/syncpay-web"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 hover:text-lime transition-colors"
@@ -491,7 +491,7 @@ function Footer() {
             <Github className="h-4 w-4" /> Web
           </a>
           <a
-            href="https://github.com/mergepay/mergepay-api"
+            href="https://github.com/syncpay/syncpay-api"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 hover:text-lime transition-colors"

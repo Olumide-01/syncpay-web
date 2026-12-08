@@ -1,7 +1,7 @@
 /**
  * Stellar fee estimation (#247).
  *
- * Classic Stellar transactions (payments, changeTrust — everything Mergepay
+ * Classic Stellar transactions (payments, changeTrust — everything SyncPay
  * signs) are charged a base fee per operation. The network's minimum is 100
  * stroops per operation, so a settlement with N payment operations costs
  * exactly `100 × N` stroops (0.00001 XLM per operation). Soroban contract

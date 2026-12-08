@@ -248,12 +248,12 @@ describe("buildGroupStatementCsv", () => {
 describe("generateGroupStatementFilename", () => {
   it("generates a descriptive filename with date", () => {
     const filename = generateGroupStatementFilename("g123", new Date("2026-07-15T10:00:00Z"));
-    expect(filename).toBe("mergepay-statement-g123-2026-07-15.csv");
+    expect(filename).toBe("syncpay-statement-g123-2026-07-15.csv");
   });
 
   it("uses today's date when no date is provided", () => {
     const filename = generateGroupStatementFilename("g456");
     const today = new Date().toISOString().slice(0, 10);
-    expect(filename).toBe(`mergepay-statement-g456-${today}.csv`);
+    expect(filename).toBe(`syncpay-statement-g456-${today}.csv`);
   });
 });

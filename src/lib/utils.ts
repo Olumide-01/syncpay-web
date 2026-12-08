@@ -56,11 +56,11 @@ export function formatExportDate(iso: string | null | undefined): string {
 
 /**
  * Compose the file name for an expense history export:
- * `mergepay-export-{group-id}-{timestamp}.csv`.
+ * `syncpay-export-{group-id}-{timestamp}.csv`.
  */
 export function buildExportFilename(groupId: string, now: Date = new Date()): string {
   const stamp = now.toISOString().replace(/[:.]/g, "-");
-  return `mergepay-export-${groupId}-${stamp}.csv`;
+  return `syncpay-export-${groupId}-${stamp}.csv`;
 }
 
 /**

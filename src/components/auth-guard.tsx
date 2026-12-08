@@ -141,7 +141,7 @@ export function IdleSessionWarningModal() {
             You’ve been idle for 13 minutes
           </p>
           <p className="text-sm text-ink/70">
-            For your security, your Mergepay session will end in:
+            For your security, your SyncPay session will end in:
           </p>
           <p className="font-display text-4xl tracking-tight text-ink">
             {Math.max(0, Math.ceil(timeLeftMs / 1000))}s

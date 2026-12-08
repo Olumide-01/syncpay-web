@@ -291,7 +291,7 @@ export function SettlementModal({ open, onClose, groupId, target, onSettled, tim
             }),
         limits.prepare,
         signal,
-        "Mergepay took too long to prepare the payment. Nothing was sent."
+        "SyncPay took too long to prepare the payment. Nothing was sent."
       );
       if (!isCurrent()) return;
 
@@ -384,7 +384,7 @@ export function SettlementModal({ open, onClose, groupId, target, onSettled, tim
       open={open}
       onClose={close}
       title={target.label}
-      description={`Send ${formatMoney(target.amount, target.assetCode)} to ${target.to.displayName}. You sign in your wallet; Mergepay never holds your keys.`}
+      description={`Send ${formatMoney(target.amount, target.assetCode)} to ${target.to.displayName}. You sign in your wallet; SyncPay never holds your keys.`}
       dismissible={!locked}
     >
       <ErrorBoundary onReset={() => setStep("review")}>
@@ -456,7 +456,7 @@ export function SettlementModal({ open, onClose, groupId, target, onSettled, tim
                   <>
                     <ul className="space-y-2 text-sm text-ink/70">
                       <Bullet icon={<ShieldCheck className="h-4 w-4" />}>
-                        Mergepay builds the payment with an <span className="font-mono">MP:</span> memo, and we check the
+                        SyncPay builds the payment with an <span className="font-mono">MP:</span> memo, and we check the
                         recipient, amount and memo before your wallet opens.
                       </Bullet>
                       <Bullet icon={<PenLine className="h-4 w-4" />}>You approve it in Freighter — your keys never leave the wallet.</Bullet>
@@ -507,7 +507,7 @@ export function SettlementModal({ open, onClose, groupId, target, onSettled, tim
                 title={signPhase === "preparing" ? "Preparing payment" : signPhase === "verifying" ? "Verifying payment" : "Check your wallet"}
                 body={
                   signPhase === "preparing"
-                    ? "Mergepay is building the Stellar transaction…"
+                    ? "SyncPay is building the Stellar transaction…"
                     : signPhase === "verifying"
                       ? "Checking the recipient, amount and MP: memo before you sign…"
                       : "Approve the payment in Freighter. Declining is safe — nothing is sent."
@@ -587,7 +587,7 @@ export function SettlementModal({ open, onClose, groupId, target, onSettled, tim
                     ? "Nothing was submitted. Your payment details are unchanged."
                     : error.kind === "verification"
                       ? "The payment was sent but its memo could not be verified, so it has not been shown as settled. Ask a group admin to reconcile it — do not pay again."
-                      : "Your signed payment reached Mergepay. Check its status instead of paying again."}
+                      : "Your signed payment reached SyncPay. Check its status instead of paying again."}
                 </p>
                 <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                   <Button variant="ghost" onClick={close}>

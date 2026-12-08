@@ -10,7 +10,7 @@ export interface OfflineBannerProps {
 }
 
 /**
- * Global offline detection banner adhering to the Mergepay neobrutalist design system.
+ * Global offline detection banner adhering to the SyncPay neobrutalist design system.
  * Appears automatically when navigator.onLine is false or when the browser
  * fires an 'offline' window event, and dismisses smoothly on reconnection.
  */

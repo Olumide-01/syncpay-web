@@ -1,8 +1,8 @@
 /**
- * Mergepay API contract.
+ * SyncPay API contract.
  *
  * This file is the single source of truth for every payload exchanged with
- * mergepay-api. The backend mirrors these shapes with Zod schemas.
+ * syncpay-api. The backend mirrors these shapes with Zod schemas.
  */
 
 // ---------------------------------------------------------------------------

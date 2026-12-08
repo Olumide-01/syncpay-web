@@ -227,14 +227,14 @@ export function buildGroupStatementCsv(
 /**
  * Generate a descriptive filename for a group statement CSV export.
  *
- * Format: `mergepay-statement-{groupId}-{YYYY-MM-DD}.csv`
+ * Format: `syncpay-statement-{groupId}-{YYYY-MM-DD}.csv`
  */
 export function generateGroupStatementFilename(
   groupId: string,
   now: Date = new Date()
 ): string {
   const date = now.toISOString().slice(0, 10);
-  return `mergepay-statement-${groupId}-${date}.csv`;
+  return `syncpay-statement-${groupId}-${date}.csv`;
 }
 
 /**

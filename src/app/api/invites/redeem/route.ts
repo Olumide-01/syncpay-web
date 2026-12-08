@@ -48,7 +48,7 @@ async function readUpstreamError(
  * Race window note: between our `fetchInviteByCode` pre-check and the
  * upstream `/groups/join` call, a concurrent caller could consume the
  * invite. We forward upstream `410` responses unchanged — atomicity
- * for the "mark used" guarantee lives in mergepay-api, not here.
+ * for the "mark used" guarantee lives in syncpay-api, not here.
  */
 async function handle(request: Request): Promise<Response> {
   let body: unknown;

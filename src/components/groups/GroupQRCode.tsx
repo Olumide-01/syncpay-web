@@ -49,7 +49,7 @@ export function GroupQRCode({ inviteUrl, className }: GroupQRCodeProps) {
         const pngUrl = canvas.toDataURL("image/png");
         const downloadLink = document.createElement("a");
         downloadLink.href = pngUrl;
-        downloadLink.download = "mergepay-qr-code.png";
+        downloadLink.download = "syncpay-qr-code.png";
         document.body.appendChild(downloadLink);
         downloadLink.click();
         document.body.removeChild(downloadLink);

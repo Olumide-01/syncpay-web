@@ -21,7 +21,7 @@ export const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
 export const NETWORK_ERROR_MESSAGE =
   "Network error. Please check your connection.";
 
-/** An error response returned by the Mergepay API (or a wrapped network failure). */
+/** An error response returned by the SyncPay API (or a wrapped network failure). */
 export class ApiRequestError extends Error {
   code: string;
   /** HTTP status, or 0 when the request never reached the server. */
@@ -191,7 +191,7 @@ function logApiError(error: unknown, message: string): void {
     meta.name = error.name;
   }
   // eslint-disable-next-line no-console
-  console.error("[mergepay] API error", meta);
+  console.error("[syncpay] API error", meta);
 }
 
 /**
@@ -214,5 +214,5 @@ export function logRenderError(
       : { message: String(error) };
   if (detail?.componentStack) meta.componentStack = detail.componentStack;
   // eslint-disable-next-line no-console
-  console.error("[mergepay] render error", meta);
+  console.error("[syncpay] render error", meta);
 }

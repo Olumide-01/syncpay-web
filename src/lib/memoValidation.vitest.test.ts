@@ -11,7 +11,7 @@ import {
   generateShortCode,
   sanitizeMemoInput,
   stellarTextMemoSchema,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   parseSettlementMemo,
   extractExpenseReferenceFromMemo,
   extractSettlementFromTransactionPayload,
@@ -345,18 +345,18 @@ describe("Zod schemas", () => {
     expect(parsed.success).toBe(false);
   });
 
-  it("mergepaySettlementMemoSchema validates standard Mergepay memo", () => {
-    const parsed = mergepaySettlementMemoSchema.safeParse("MP:dinner-8f3a");
+  it("syncpaySettlementMemoSchema validates standard SyncPay memo", () => {
+    const parsed = syncpaySettlementMemoSchema.safeParse("MP:dinner-8f3a");
     expect(parsed.success).toBe(true);
   });
 
-  it("mergepaySettlementMemoSchema rejects memo missing MP: prefix", () => {
-    const parsed = mergepaySettlementMemoSchema.safeParse("dinner-8f3a");
+  it("syncpaySettlementMemoSchema rejects memo missing MP: prefix", () => {
+    const parsed = syncpaySettlementMemoSchema.safeParse("dinner-8f3a");
     expect(parsed.success).toBe(false);
   });
 
-  it("mergepaySettlementMemoSchema rejects duplicate MP: prefix in code", () => {
-    const parsed = mergepaySettlementMemoSchema.safeParse("MP:MP:dinner");
+  it("syncpaySettlementMemoSchema rejects duplicate MP: prefix in code", () => {
+    const parsed = syncpaySettlementMemoSchema.safeParse("MP:MP:dinner");
     expect(parsed.success).toBe(false);
   });
 });
@@ -437,7 +437,7 @@ describe("extractSettlementFromTransactionPayload", () => {
     expect(res.shortCode).toBe("hotel-99aa");
   });
 
-  it("handles non-Mergepay memo gracefully without crash", () => {
+  it("handles non-SyncPay memo gracefully without crash", () => {
     const payload = {
       memo: "Personal gift",
     };

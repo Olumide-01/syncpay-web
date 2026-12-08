@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { isValidEd25519PublicKey } from "../strkey";
 import { MAX_STROOPS } from "../validation";
-import { mergepayMemoSchema } from "./memo";
+import { syncpayMemoSchema } from "./memo";
 import {
   FULL_PERCENT_BP,
   calculateSplit,
@@ -108,10 +108,10 @@ export const expenseFormSchema = z
       .optional()
       .refine((value) => value === undefined || value.trim() !== "", "Choose who paid"),
     // Optional, but when present it must be a well-formed `MP:<code>` memo.
-    // The character cap and the charset both come from `mergepayMemoSchema`,
+    // The character cap and the charset both come from `syncpayMemoSchema`,
     // which also enforces the 28-*byte* Stellar limit (characters alone let a
     // multi-byte memo through and get it rejected at submission instead).
-    memo: mergepayMemoSchema.nullable().optional(),
+    memo: syncpayMemoSchema.nullable().optional(),
     receiptUrl: z.string().nullable().optional(),
   })
   .superRefine((data, ctx) => {

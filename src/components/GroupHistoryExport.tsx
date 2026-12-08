@@ -17,10 +17,10 @@ function download(filename: string, content: string, type: string) {
 export function GroupExportButton({ expenses, settlements }: { expenses: Expense[]; settlements: Settlement[] }) {
   return (
     <div className="flex flex-wrap gap-2">
-      <Button variant="outline" onClick={() => download("mergepay-history.csv", buildHistoryCsv(expenses, settlements), "text/csv;charset=utf-8")}>
+      <Button variant="outline" onClick={() => download("syncpay-history.csv", buildHistoryCsv(expenses, settlements), "text/csv;charset=utf-8")}>
         <Download className="h-4 w-4" /> Export CSV
       </Button>
-      <Button variant="outline" onClick={() => download(`mergepay-history-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ expenses, settlements }, null, 2), "application/json")}>
+      <Button variant="outline" onClick={() => download(`syncpay-history-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ expenses, settlements }, null, 2), "application/json")}>
         <FileJson className="h-4 w-4" /> Export JSON
       </Button>
     </div>

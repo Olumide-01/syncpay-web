@@ -8,8 +8,8 @@ API never holds its key), then registered to the group.
 1. In the group's **Treasury** tab, click **Enable treasury mode**. Only
    a group admin can do this.
 2. Create a new Stellar account in Freighter (or use an existing one) —
-   do this outside Mergepay, in your wallet, since the account's key
-   needs to live somewhere Mergepay never touches. Fund it so it meets
+   do this outside SyncPay, in your wallet, since the account's key
+   needs to live somewhere SyncPay never touches. Fund it so it meets
    the network's minimum balance reserve.
 3. Register the account's public key to the group and set the number of
    required signers (`requiredSigners`, 1–20). This is the count of

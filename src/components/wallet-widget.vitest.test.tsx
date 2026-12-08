@@ -21,7 +21,7 @@ const { walletStatus, stellarMock } = vi.hoisted(() => {
   const baseStatus = {
     kind: "connected",
     label: "Connected",
-    message: "Connected to Testnet. Mergepay never sees your keys.",
+    message: "Connected to Testnet. SyncPay never sees your keys.",
     actionLabel: null,
     actionKind: null,
     tone: "lime",

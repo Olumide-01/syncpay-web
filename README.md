@@ -1,18 +1,18 @@
 <div align="center">
 
-# Mergepay — Web
+# SyncPay — Web
 
 **Split expenses on Stellar, settle instantly, track everything transparently.**
 
-Mergepay is a Stellar-native group settlement app that turns shared spending into
+SyncPay is a Stellar-native group settlement app that turns shared spending into
 transparent, auditable, low-fee on-chain payments for friends, roommates, trips,
 and small communities.
 
-[Web repo](https://github.com/mergepay/mergepay-web) ·
-[API repo](https://github.com/mergepay/mergepay-api)
+[Web repo](https://github.com/syncpay/syncpay-web) ·
+[API repo](https://github.com/syncpay/syncpay-api)
 
-![CI](https://github.com/mergepay/mergepay-web/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/github/license/mergepay/mergepay-web)
+![CI](https://github.com/syncpay/syncpay-web/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/github/license/syncpay/syncpay-web)
 ![Vercel](https://img.shields.io/badge/deployed-vercel-black)
 
 </div>
@@ -22,7 +22,7 @@ and small communities.
 This is the **frontend** — a Next.js 14 app with a bold neobrutalist design system.
 It handles wallet login (SEP-10 via Freighter), group & expense management, on-chain
 settlement, treasury mode, anchor on/off-ramp, and transparent history. All business
-logic and Stellar submission live in [`mergepay-api`](https://github.com/mergepay/mergepay-api).
+logic and Stellar submission live in [`syncpay-api`](https://github.com/syncpay/syncpay-api).
 
 > **Built on Stellar.** Login is SEP-10 wallet auth, settlements are real on-chain
 > Stellar payments (with a `MP:<code>` memo per expense), balances clear in XLM or
@@ -31,7 +31,7 @@ logic and Stellar submission live in [`mergepay-api`](https://github.com/mergepa
 
 ## Why Stellar
 
-Mergepay uses Stellar for exactly what it is best at — moving value cheaply, quickly,
+SyncPay uses Stellar for exactly what it is best at — moving value cheaply, quickly,
 and verifiably:
 
 - **SEP-10** wallet authentication — your public key is your identity.

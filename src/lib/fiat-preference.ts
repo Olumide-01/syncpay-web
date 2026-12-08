@@ -26,7 +26,7 @@ export const useFiatPreference = create<FiatPreferenceState>()(
       setPreferredCurrency: (currency) => set({ preferredCurrency: currency }),
     }),
     {
-      name: "mergepay:fiat-preference",
+      name: "syncpay:fiat-preference",
       version: 1,
     }
   )

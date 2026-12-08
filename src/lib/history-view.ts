@@ -17,7 +17,7 @@ export interface HistoryView {
   filters: HistoryFilters;
 }
 
-const STORAGE_KEY = "mergepay.historyView";
+const STORAGE_KEY = "syncpay.historyView";
 
 const KINDS: readonly HistoryKind[] = ["all", "expenses", "settlements"];
 

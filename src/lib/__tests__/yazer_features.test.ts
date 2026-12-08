@@ -30,7 +30,7 @@ describe("DeepLink Parser & Builder (Issue #232)", () => {
   });
 
   it("builds valid expense share URLs", () => {
-    const url = buildExpenseShareUrl("https://mergepay.app", "grp-123", {
+    const url = buildExpenseShareUrl("https://syncpay.app", "grp-123", {
       title: "Groceries",
       amount: "25",
       asset: "XLM",

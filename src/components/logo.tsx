@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Mergepay mark: two coins merging — grape + lime — with a four-point
+ * SyncPay mark: two coins merging — grape + lime — with a four-point
  * Stellar-style star where they overlap. Bold ink outlines, hard shadow.
  */
 export function LogoMark({ className, size = 40 }: { className?: string; size?: number }) {

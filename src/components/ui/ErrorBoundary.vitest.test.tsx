@@ -137,9 +137,9 @@ describe("ErrorBoundary", () => {
   });
 
   /** Lines our boundary logged, ignoring React's own dev-mode noise. */
-  function mergepayLines() {
+  function syncpayLines() {
     return (errorLog.mock.calls as unknown[][]).filter(
-      ([head]) => typeof head === "string" && head.startsWith("[mergepay]")
+      ([head]) => typeof head === "string" && head.startsWith("[syncpay]")
     );
   }
 
@@ -151,9 +151,9 @@ describe("ErrorBoundary", () => {
       </ErrorBoundary>
     );
 
-    const lines = mergepayLines();
+    const lines = syncpayLines();
     expect(lines).toHaveLength(1);
-    expect(lines[0][0]).toBe("[mergepay] render error");
+    expect(lines[0][0]).toBe("[syncpay] render error");
     expect(lines[0][1]).toEqual(
       expect.objectContaining({
         name: "Error",
@@ -179,7 +179,7 @@ describe("ErrorBoundary", () => {
       // leak wallet or account state out of a user's browser.
       expect(screen.queryByText(/Boom! Component exploded/)).not.toBeInTheDocument();
       // React's own dev-mode notice may still print; our logger must not.
-      expect(mergepayLines()).toHaveLength(0);
+      expect(syncpayLines()).toHaveLength(0);
     } finally {
       vi.unstubAllEnvs();
     }

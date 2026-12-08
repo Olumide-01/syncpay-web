@@ -10,7 +10,7 @@ weekend, each paid in full by one person and split equally three ways:
 | Groceries | $60 | Carol | $20 |
 
 Naively, that's up to 6 possible one-directional debts (each person could
-owe each other person from each expense). Mergepay's settlement engine
+owe each other person from each expense). SyncPay's settlement engine
 nets them into a single balance per person instead. This is
 `computeNetBalances` in `src/services/settlement.ts`: for every unsettled
 share where the owner isn't the payer, it credits the payer and debits
@@ -44,7 +44,7 @@ payment when a member acts on it, following the states in
 [Expense Share Lifecycle](expense-share-lifecycle.md).
 
 This is pure netting, not a payment pool or an internal balance the app
-holds — Mergepay never custodies funds. Every dollar in the table above
+holds — SyncPay never custodies funds. Every dollar in the table above
 corresponds to money that already moved directly between two people's
 wallets: once in the original expense payment, and again in the
 settlement payment. The app only ever computes who should pay whom next.

@@ -127,14 +127,14 @@ export function buildTransactionHistoryCsv(
 
 /**
  * Compose the file name for a transaction-history export:
- * `mergepay-history-{YYYY-MM-DD}T{HH-MM-SS}-{ms}Z.csv` — a clear, unique
+ * `syncpay-history-{YYYY-MM-DD}T{HH-MM-SS}-{ms}Z.csv` — a clear, unique
  * timestamp so repeated exports never overwrite each other.
  */
 export function buildTransactionHistoryFilename(
   now: Date = new Date()
 ): string {
   const stamp = now.toISOString().replace(/[:.]/g, "-");
-  return `mergepay-history-${stamp}.csv`;
+  return `syncpay-history-${stamp}.csv`;
 }
 
 /**

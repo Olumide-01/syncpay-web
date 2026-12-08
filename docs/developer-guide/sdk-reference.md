@@ -1,7 +1,7 @@
 # SDK Reference
 
-There's no separately published SDK package. `mergepay-web` talks to the
-API through one typed client in [`src/lib/api.ts`](https://github.com/mergepay/mergepay-web/blob/main/src/lib/api.ts),
+There's no separately published SDK package. `syncpay-web` talks to the
+API through one typed client in [`src/lib/api.ts`](https://github.com/syncpay/syncpay-web/blob/main/src/lib/api.ts),
 and every component calls through it. This page documents that real
 client, not an invented wrapper.
 
@@ -89,7 +89,7 @@ try {
 
 Methods are grouped by area. Each returns a typed promise; the type
 arguments are the response shapes declared in
-[`src/lib/types.ts`](https://github.com/mergepay/mergepay-web/blob/main/src/lib/types.ts).
+[`src/lib/types.ts`](https://github.com/syncpay/syncpay-web/blob/main/src/lib/types.ts).
 
 ### Auth
 ```typescript

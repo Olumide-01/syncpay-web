@@ -1,7 +1,7 @@
 /**
  * Client-side receipt image handling.
  *
- * Validates a chosen file against the image types Mergepay accepts and
+ * Validates a chosen file against the image types SyncPay accepts and
  * enforces a sensible size ceiling, then compresses large images in the
  * browser (via a hidden <canvas>) before anything is uploaded. Compression is
  * lossy for photographic content but keeps receipts legible while shrinking
@@ -49,7 +49,7 @@ export const COMPRESS_QUALITY = 0.82;
 const RANDOM_ID_LENGTH = 8;
 
 /**
- * True when the file's MIME type is one Mergepay accepts for receipts.
+ * True when the file's MIME type is one SyncPay accepts for receipts.
  * Accepts `File` or a bare { type } so callers can validate cheaply before
  * touching the payload.
  */

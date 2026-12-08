@@ -47,9 +47,9 @@ import { WalletWarningDialog } from "@/components/wallet/WalletWarningDialog";
  */
 function postLoginTarget(): string {
   try {
-    const code = sessionStorage.getItem("mergepay.pendingInvite");
+    const code = sessionStorage.getItem("syncpay.pendingInvite");
     if (code) {
-      sessionStorage.removeItem("mergepay.pendingInvite");
+      sessionStorage.removeItem("syncpay.pendingInvite");
       const target = inviteJoinPath(code);
       if (target) return target;
     }
@@ -194,7 +194,7 @@ export default function LoginPage() {
             <br /> your login.
           </h2>
           <p className="mt-3 max-w-sm text-grape-pale">
-            No passwords, no email. Mergepay authenticates you with SEP-10 —
+            No passwords, no email. SyncPay authenticates you with SEP-10 —
             your Stellar public key is your identity.
           </p>
         </div>
@@ -284,7 +284,7 @@ export default function LoginPage() {
                 </span>
                 <span>
                   Wrong network. Your wallet is on{" "}
-                  <span className="font-bold">{walletNetwork}</span> but Mergepay
+                  <span className="font-bold">{walletNetwork}</span> but SyncPay
                   is on <span className="font-bold">{EXPECTED_NETWORK_LABEL}</span>
                   . Switch networks in Freighter, then try again.
                 </span>

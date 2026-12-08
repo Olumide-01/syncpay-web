@@ -327,7 +327,7 @@ export function AddExpenseDialog({
 
     // Final runtime gate on the exact payload about to be dispatched (#315):
     // a malformed amount, an invalid asset code, or a split that does not add
-    // up is rejected here — with a descriptive message — before mergepay-api
+    // up is rejected here — with a descriptive message — before syncpay-api
     // ever sees the request.
     const payload = expenseCreationSchema.safeParse({
       title: title.trim(),

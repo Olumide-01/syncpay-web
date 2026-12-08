@@ -19,7 +19,7 @@ including whoever proposed the withdrawal — can move funds alone.
 **What this doesn't protect against:** collusion among enough signers to
 meet the threshold, or losing access to enough signer keys to *ever* meet
 it. If you require 3-of-3 and one signer loses their key, the treasury is
-permanently stuck — Mergepay has no recovery mechanism, and neither does
+permanently stuck — SyncPay has no recovery mechanism, and neither does
 anyone else. That's how Stellar multisig works: the keys are the only
 authority, and nobody can override them. Pick a threshold with real
 slack: 2-of-3 tolerates one lost key, 3-of-3 tolerates none.

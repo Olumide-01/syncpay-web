@@ -13,20 +13,20 @@ import {
   extractExpenseReferenceFromMemo,
   extractSettlementFromTransactionPayload,
   stellarTextMemoSchema,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   STELLAR_MEMO_MAX_BYTES,
   PREFIX_BYTES,
   MAX_SHORT_CODE_BYTES,
 } from "../memoValidation";
-import { verifyTransactionMemo, isValidMergepayMemo } from "../memo";
+import { verifyTransactionMemo, isValidSyncPayMemo } from "../memo";
 
 function expectStellarSchemaAccepts(value: string): void {
   const parsed = stellarTextMemoSchema.safeParse(value);
   assert.equal(parsed.success, true);
 }
 
-function expectMergepaySchemaAccepts(value: string): void {
-  const parsed = mergepaySettlementMemoSchema.safeParse(value);
+function expectSyncPaySchemaAccepts(value: string): void {
+  const parsed = syncpaySettlementMemoSchema.safeParse(value);
   assert.equal(parsed.success, true);
 }
 
@@ -302,15 +302,15 @@ describe("Stellar Memo Generation & Validation Suite (#287, #332)", () => {
     });
   });
 
-  describe("verifyTransactionMemo & isValidMergepayMemo (#222)", () => {
-    it("validates isValidMergepayMemo correctly", () => {
-      assert.equal(isValidMergepayMemo("MP:dinner-8f3a"), true);
-      assert.equal(isValidMergepayMemo("MP:123-abc"), true);
-      assert.equal(isValidMergepayMemo(null), false);
-      assert.equal(isValidMergepayMemo(""), false);
-      assert.equal(isValidMergepayMemo("dinner-8f3a"), false);
-      assert.equal(isValidMergepayMemo("MP:invalid spaces"), false);
-      assert.equal(isValidMergepayMemo("MP:" + "a".repeat(26)), false); // exceeds 28 bytes total
+  describe("verifyTransactionMemo & isValidSyncPayMemo (#222)", () => {
+    it("validates isValidSyncPayMemo correctly", () => {
+      assert.equal(isValidSyncPayMemo("MP:dinner-8f3a"), true);
+      assert.equal(isValidSyncPayMemo("MP:123-abc"), true);
+      assert.equal(isValidSyncPayMemo(null), false);
+      assert.equal(isValidSyncPayMemo(""), false);
+      assert.equal(isValidSyncPayMemo("dinner-8f3a"), false);
+      assert.equal(isValidSyncPayMemo("MP:invalid spaces"), false);
+      assert.equal(isValidSyncPayMemo("MP:" + "a".repeat(26)), false); // exceeds 28 bytes total
     });
 
     it("verifies valid transaction memo matching expected code", () => {
@@ -526,7 +526,7 @@ describe("Stellar Memo Generation & Validation Suite (#287, #332)", () => {
       );
     });
 
-    it("returns matched=false for non-Mergepay memos while preserving the memo text", () => {
+    it("returns matched=false for non-SyncPay memos while preserving the memo text", () => {
       const res = extractSettlementFromTransactionPayload({ memo: "Personal gift" });
       assert.equal(res.matched, false);
       assert.equal(res.memo, "Personal gift");
@@ -561,10 +561,10 @@ describe("Stellar Memo Generation & Validation Suite (#287, #332)", () => {
       assert.equal(stellarTextMemoSchema.safeParse("bad\u0000memo").success, false);
     });
 
-    it("mergepaySettlementMemoSchema enforces the MP: structure", () => {
-      expectMergepaySchemaAccepts("MP:dinner-8f3a");
-      assert.equal(mergepaySettlementMemoSchema.safeParse("dinner-8f3a").success, false);
-      assert.equal(mergepaySettlementMemoSchema.safeParse("MP:MP:dinner").success, false);
+    it("syncpaySettlementMemoSchema enforces the MP: structure", () => {
+      expectSyncPaySchemaAccepts("MP:dinner-8f3a");
+      assert.equal(syncpaySettlementMemoSchema.safeParse("dinner-8f3a").success, false);
+      assert.equal(syncpaySettlementMemoSchema.safeParse("MP:MP:dinner").success, false);
     });
   });
 
@@ -648,46 +648,46 @@ describe("Memo formatting utilities — extended edge cases (#329)", () => {
     });
   });
 
-  describe("mergepaySettlementMemoSchema boundaries", () => {
+  describe("syncpaySettlementMemoSchema boundaries", () => {
     it("rejects an MP: memo with an empty reconciliation code", () => {
-      assert.equal(mergepaySettlementMemoSchema.safeParse("MP:").success, false);
+      assert.equal(syncpaySettlementMemoSchema.safeParse("MP:").success, false);
     });
 
     it("accepts a maximum-length 28-byte settlement memo", () => {
       const maxMemo = `MP:${"a".repeat(MAX_SHORT_CODE_BYTES)}`;
       assert.equal(new TextEncoder().encode(maxMemo).length, 28);
-      assert.equal(mergepaySettlementMemoSchema.safeParse(maxMemo).success, true);
+      assert.equal(syncpaySettlementMemoSchema.safeParse(maxMemo).success, true);
     });
 
     it("rejects a settlement memo one byte over the limit", () => {
       assert.equal(
-        mergepaySettlementMemoSchema.safeParse(`MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`).success,
+        syncpaySettlementMemoSchema.safeParse(`MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`).success,
         false
       );
     });
 
     it("rejects settlement memos containing control characters", () => {
-      assert.equal(mergepaySettlementMemoSchema.safeParse("MP:dinner\x00-8f3a").success, false);
+      assert.equal(syncpaySettlementMemoSchema.safeParse("MP:dinner\x00-8f3a").success, false);
     });
   });
 
-  describe("isValidMergepayMemo extras", () => {
+  describe("isValidSyncPayMemo extras", () => {
     it("trims surrounding whitespace before validating", () => {
-      assert.equal(isValidMergepayMemo("  MP:dinner-8f3a  "), true);
+      assert.equal(isValidSyncPayMemo("  MP:dinner-8f3a  "), true);
     });
 
     it("accepts uppercase short codes (format check is case-insensitive)", () => {
-      assert.equal(isValidMergepayMemo("MP:DINNER-8F3A"), true);
+      assert.equal(isValidSyncPayMemo("MP:DINNER-8F3A"), true);
     });
 
     it("rejects codes containing multi-byte or special characters", () => {
-      assert.equal(isValidMergepayMemo("MP:café-1"), false);
-      assert.equal(isValidMergepayMemo("MP:dinner@8f3a"), false);
-      assert.equal(isValidMergepayMemo("MP:dinner 8f3a"), false);
+      assert.equal(isValidSyncPayMemo("MP:café-1"), false);
+      assert.equal(isValidSyncPayMemo("MP:dinner@8f3a"), false);
+      assert.equal(isValidSyncPayMemo("MP:dinner 8f3a"), false);
     });
 
     it("rejects a short code longer than the 25-byte budget", () => {
-      assert.equal(isValidMergepayMemo(`MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`), false);
+      assert.equal(isValidSyncPayMemo(`MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`), false);
     });
   });
 
@@ -854,7 +854,7 @@ describe("Memo formatting utilities — extended edge cases (#329)", () => {
       assert.ok(memo);
       assert.ok(new TextEncoder().encode(memo).length <= STELLAR_MEMO_MAX_BYTES);
       assert.equal(validateMemo(memo).valid, true);
-      assert.equal(isValidMergepayMemo(memo), true);
+      assert.equal(isValidSyncPayMemo(memo), true);
       assert.equal(verifyTransactionMemo(memo, shortCode).severity, "none");
       assert.deepEqual(detectMemoDeviations(memo, shortCode), []);
       assert.equal(extractSettlementFromTransactionPayload({ memo }).matched, true);

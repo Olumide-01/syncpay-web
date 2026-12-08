@@ -1,8 +1,8 @@
 {
-  "name": "mergepay-web",
+  "name": "syncpay-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Mergepay — split expenses on Stellar, settle instantly, track everything transparently.",
+  "description": "SyncPay — split expenses on Stellar, settle instantly, track everything transparently.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

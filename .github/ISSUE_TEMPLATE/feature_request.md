@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Mergepay
+about: Suggest an idea for SyncPay
 title: "[feature] "
 labels: feature
 ---

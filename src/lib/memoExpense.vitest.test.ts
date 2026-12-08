@@ -30,7 +30,7 @@ import {
   parseSettlementMemo,
   validateMemo,
 } from "./memoValidation";
-import { isValidMergepayMemo } from "./memo";
+import { isValidSyncPayMemo } from "./memo";
 import type { Expense } from "./types";
 
 const CODE = "dinner-8f3a";
@@ -217,7 +217,7 @@ describe("formatExpenseMemo", () => {
     for (const source of sources) {
       const memo = formatExpenseMemo(source);
       expect(memo, JSON.stringify(source)).not.toBeNull();
-      expect(isValidMergepayMemo(memo)).toBe(true);
+      expect(isValidSyncPayMemo(memo)).toBe(true);
       expect(parseSettlementMemo(memo).valid).toBe(true);
       expect(expenseMemoSchema.safeParse(memo).success).toBe(true);
     }

@@ -36,7 +36,7 @@ describe("src/lib shared formatting, memo, and validator helpers (#646)", () => 
     expect(initials("Ada Lovelace")).toBe("AL");
   });
 
-  it("formats and parses Mergepay settlement memos within the 28-byte Stellar limit", () => {
+  it("formats and parses SyncPay settlement memos within the 28-byte Stellar limit", () => {
     const memo = formatExpenseMemo({ title: "Team Dinner", amount: "120.00" });
     expect(memo).toMatch(/^MP:team-dinner-[a-z0-9]+$/);
 

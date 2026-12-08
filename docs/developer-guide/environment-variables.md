@@ -5,13 +5,13 @@ against the live files before trusting this page — it's a snapshot and can
 drift. Note that both repos default to Stellar **mainnet** (`public`), not
 testnet.
 
-## `mergepay-api`
+## `syncpay-api`
 
 Parsed and defaulted in `src/config.ts` (`.env.example` at the repo root).
 
 | Variable | Description | Default |
 |---|---|---|
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://postgres:postgres@localhost:5432/mergepay` |
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://postgres:postgres@localhost:5432/syncpay` |
 | `PORT` | Port the API listens on | `4000` |
 | `API_PUBLIC_URL` | Public base URL of the API (SEP-10 home domain is derived from its host) | `http://localhost:4000` |
 | `WEB_URL` | Frontend origin for CORS + invite links; `*` allows all origins | `*` |
@@ -31,14 +31,14 @@ Parsed and defaulted in `src/config.ts` (`.env.example` at the repo root).
 The testnet USDC issuer, for when you set `STELLAR_NETWORK=testnet`, is
 `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`.
 
-## `mergepay-web`
+## `syncpay-web`
 
 Read in `src/lib/constants.ts` (`.env.example` at the repo root). All are
 `NEXT_PUBLIC_*` because the browser needs them.
 
 | Variable | Description | Default |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | Base URL of mergepay-api | `http://localhost:4000` |
+| `NEXT_PUBLIC_API_URL` | Base URL of syncpay-api | `http://localhost:4000` |
 | `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `public` | `public` |
 | `NEXT_PUBLIC_HORIZON_URL` | Horizon server URL | `https://horizon.stellar.org` |
 | `NEXT_PUBLIC_STABLE_ASSET_CODE` | Stable asset offered for settlement | `USDC` |

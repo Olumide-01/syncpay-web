@@ -163,7 +163,7 @@ export function buildHistoryCsv(
 
 export function exportHistoryCsv(expenses: Expense[], settlements: Settlement[]) {
   download(
-    `mergepay-history-${new Date().toISOString().slice(0, 10)}.csv`,
+    `syncpay-history-${new Date().toISOString().slice(0, 10)}.csv`,
     buildHistoryCsv(expenses, settlements),
     "text/csv;charset=utf-8"
   );
@@ -192,7 +192,7 @@ export function buildReceiptHtml(settlement: Settlement): string {
     : createdAt.toLocaleString();
 
   return `<!doctype html><html><head><meta charset="utf-8"/>
-  <title>Mergepay receipt ${escapeHtml(settlement.id)}</title>
+  <title>SyncPay receipt ${escapeHtml(settlement.id)}</title>
   <style>
     body{font-family:ui-monospace,Menlo,monospace;background:#FBF3E2;color:#18130E;padding:40px;}
     .card{border:3px solid #18130E;border-radius:18px;background:#FFF9EC;padding:28px;box-shadow:6px 6px 0 #18130E;max-width:420px;margin:auto;}
@@ -203,7 +203,7 @@ export function buildReceiptHtml(settlement: Settlement): string {
     .tag{display:inline-block;background:#D7F94B;border:2px solid #18130E;border-radius:8px;padding:2px 8px;font-size:10px;text-transform:uppercase;}
   </style></head><body>
   <div class="card">
-    <span class="tag">Mergepay · Stellar receipt</span>
+    <span class="tag">SyncPay · Stellar receipt</span>
     <h1>Settlement</h1>
     <div class="amt">${escapeHtml(settlement.amount)} ${escapeHtml(settlement.assetCode)}</div>
     <div class="row"><span>From</span><b>${escapeHtml(settlement.from.displayName)}</b></div>

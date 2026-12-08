@@ -4,7 +4,7 @@ import assert from "node:assert";
 describe("Group store", () => {
   beforeEach(() => {
     try {
-      localStorage.removeItem("mergepay.selectedGroup");
+      localStorage.removeItem("syncpay.selectedGroup");
     } catch {}
   });
 

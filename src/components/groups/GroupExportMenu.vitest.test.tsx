@@ -121,14 +121,14 @@ describe("GroupExportMenu", () => {
     fireEvent.click(screen.getByRole("button", { name: /export/i }));
     fireEvent.click(screen.getByRole("menuitem", { name: /csv/i }));
 
-    expect(downloaded?.name).toBe("mergepay-lagos-trip-history-20260927-134507.csv");
+    expect(downloaded?.name).toBe("syncpay-lagos-trip-history-20260927-134507.csv");
     expect(downloaded?.blob.type).toBe("text/csv;charset=utf-8");
     expect(textOf(downloaded?.blob)).toContain("Lunch");
     expect(document.querySelector("a[download]")).toBeNull();
     expect(revokeObjectURL).not.toHaveBeenCalled();
     vi.runAllTimers();
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock");
-    expect(toast.success).toHaveBeenCalledWith("Downloaded mergepay-lagos-trip-history-20260927-134507.csv");
+    expect(toast.success).toHaveBeenCalledWith("Downloaded syncpay-lagos-trip-history-20260927-134507.csv");
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
 
@@ -137,7 +137,7 @@ describe("GroupExportMenu", () => {
     fireEvent.click(screen.getByRole("button", { name: /export/i }));
     fireEvent.click(screen.getByRole("menuitem", { name: /json/i }));
 
-    expect(downloaded?.name).toBe("mergepay-g1-history-20260927-134507.json");
+    expect(downloaded?.name).toBe("syncpay-g1-history-20260927-134507.json");
     const data = JSON.parse(textOf(downloaded?.blob));
     expect(data.expenses[0].title).toBe("Lunch");
   });

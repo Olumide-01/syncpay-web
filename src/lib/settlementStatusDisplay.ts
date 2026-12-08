@@ -133,7 +133,7 @@ export function describeSettlementStatus(status: unknown): SettlementStatusView 
     label: humanizeUnknownStatus(status),
     tone: "paper",
     detail:
-      "This payment is in a state Mergepay does not recognize yet. Check the group ledger for the latest state before paying again.",
+      "This payment is in a state SyncPay does not recognize yet. Check the group ledger for the latest state before paying again.",
     canRecover: false,
     // Treat an unrecognized status as potentially in flight: it is the
     // conservative reading, and it keeps any "pay again" affordance hidden.

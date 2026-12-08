@@ -62,7 +62,7 @@ export const useGroupStore = create<GroupState>()(
       clear: () => set({ selectedGroupId: null }),
     }),
     {
-      name: "mergepay.selectedGroup",
+      name: "syncpay.selectedGroup",
       storage: createJSONStorage(() => safeStorage()),
       partialize: (s) => ({
         selectedGroupId: s.selectedGroupId,

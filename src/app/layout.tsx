@@ -25,14 +25,14 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mergepay — Split expenses on Stellar",
+  title: "SyncPay — Split expenses on Stellar",
   description:
     "Split expenses on Stellar, settle instantly, track everything transparently. Group settlement for friends, roommates, trips, and small teams.",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Mergepay — Split expenses on Stellar",
+    title: "SyncPay — Split expenses on Stellar",
     description:
       "Turn shared spending into transparent, auditable, low-fee on-chain payments.",
     type: "website",

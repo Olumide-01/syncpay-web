@@ -18,7 +18,7 @@ export const HORIZON_URL =
   process.env.NEXT_PUBLIC_HORIZON_URL ?? "https://horizon.stellar.org";
 
 /**
- * Prefix stamped on the memo of every settlement payment, so a Mergepay
+ * Prefix stamped on the memo of every settlement payment, so a SyncPay
  * transaction is identifiable on-chain (`MP:dinner-8f3a`).
  */
 export const SETTLEMENT_MEMO_PREFIX = "MP:";
@@ -104,7 +104,7 @@ export const SETTLEMENT_ASSETS = [
   { code: STABLE_ASSET.code, issuer: STABLE_ASSET.issuer as string | null },
 ];
 
-export const TOKEN_STORAGE_KEY = "mergepay.token";
+export const TOKEN_STORAGE_KEY = "syncpay.token";
 
 /**
  * Explorer helpers live in `./explorer`; re-exported here so existing

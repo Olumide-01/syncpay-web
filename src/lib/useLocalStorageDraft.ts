@@ -18,7 +18,7 @@ export interface ExpenseDraft {
   updatedAt?: number;
 }
 
-const STORAGE_PREFIX = "mergepay:expense_draft:";
+const STORAGE_PREFIX = "syncpay:expense_draft:";
 
 export function getLocalStorageDraft<T = Record<string, string>>(
   key: string

@@ -75,14 +75,14 @@ export function ExpenseExportModal({
         endDate: endDate || undefined,
       });
       mimeType = "text/csv;charset=utf-8";
-      filename = `mergepay-export-${groupId}-${timestamp}.csv`;
+      filename = `syncpay-export-${groupId}-${timestamp}.csv`;
     } else {
       content = buildFilteredExpenseExportJson(filteredExpenses, {
         startDate: startDate || undefined,
         endDate: endDate || undefined,
       });
       mimeType = "application/json;charset=utf-8";
-      filename = `mergepay-export-${groupId}-${timestamp}.json`;
+      filename = `syncpay-export-${groupId}-${timestamp}.json`;
     }
 
     const blob = new Blob([content], { type: mimeType });
@@ -119,7 +119,7 @@ export function ExpenseExportModal({
     );
 
     const html = `<!doctype html><html><head><meta charset="utf-8"/>
-    <title>Mergepay Expense Report</title>
+    <title>SyncPay Expense Report</title>
     <style>
       body{font-family:ui-monospace,Menlo,monospace;background:#FBF3E2;color:#18130E;padding:40px;}
       .card{border:3px solid #18130E;border-radius:18px;background:#FFF9EC;padding:28px;box-shadow:6px 6px 0 #18130E;max-width:800px;margin:auto;}
@@ -132,7 +132,7 @@ export function ExpenseExportModal({
       @media print{body{padding:20px;}.card{box-shadow:none;}}
     </style></head><body>
     <div class="card">
-      <span class="tag">Mergepay</span>
+      <span class="tag">SyncPay</span>
       <h1>Expense Report</h1>
       <p style="font-size:12px;color:#6b7280">${filteredExpenses.length} expense(s) · ${new Date().toLocaleDateString()}</p>
       <table>

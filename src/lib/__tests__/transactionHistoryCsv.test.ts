@@ -156,11 +156,11 @@ describe("buildTransactionHistoryCsv", () => {
 });
 
 describe("buildTransactionHistoryFilename", () => {
-  it("follows the mergepay-history-{timestamp}.csv pattern", () => {
+  it("follows the syncpay-history-{timestamp}.csv pattern", () => {
     const name = buildTransactionHistoryFilename(
       new Date("2024-05-01T12:00:00.000Z")
     );
-    assert.equal(name, "mergepay-history-2024-05-01T12-00-00-000Z.csv");
+    assert.equal(name, "syncpay-history-2024-05-01T12-00-00-000Z.csv");
   });
 
   it("produces a unique name per call", () => {

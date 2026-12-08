@@ -1,13 +1,13 @@
 # Local Setup
 
-You run two repos side by side: the API (`mergepay-api`) and the web app
-(`mergepay-web`). Start the API first — the web app is useless without it.
+You run two repos side by side: the API (`syncpay-api`) and the web app
+(`syncpay-web`). Start the API first — the web app is useless without it.
 
 ## Backend
 
 ```bash
-git clone https://github.com/mergepay/mergepay-api.git
-cd mergepay-api
+git clone https://github.com/syncpay/syncpay-api.git
+cd syncpay-api
 npm install
 cp .env.example .env
 npm run gen:sep10key        # generates a signing key — paste it into .env as SEP10_SIGNING_SECRET
@@ -26,8 +26,8 @@ advancing to `settled`.
 ## Frontend, in a second terminal
 
 ```bash
-git clone https://github.com/mergepay/mergepay-web.git
-cd mergepay-web
+git clone https://github.com/syncpay/syncpay-web.git
+cd syncpay-web
 npm install
 cp .env.example .env.local
 npm run dev                 # http://localhost:3000, talks to NEXT_PUBLIC_API_URL (:4000 by default)

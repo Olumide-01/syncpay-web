@@ -89,7 +89,7 @@ describe("persistence behaviour (#494)", () => {
     const before = await reloadGroupStore();
     before.getState().setSelectedGroup("group-42");
 
-    expect(localStorage.getItem("mergepay.selectedGroup")).toContain("group-42");
+    expect(localStorage.getItem("syncpay.selectedGroup")).toContain("group-42");
 
     const after = await reloadGroupStore();
     expect(after.getState().selectedGroupId).toBe("group-42");
@@ -106,8 +106,8 @@ describe("persistence behaviour (#494)", () => {
       expenseSettled: false,
     });
 
-    expect(localStorage.getItem("mergepay:fiat-preference")).toContain("EUR");
-    expect(localStorage.getItem("mergepay:notification_preferences")).toContain(
+    expect(localStorage.getItem("syncpay:fiat-preference")).toContain("EUR");
+    expect(localStorage.getItem("syncpay:notification_preferences")).toContain(
       "true"
     );
 
@@ -128,7 +128,7 @@ describe("persistence behaviour (#494)", () => {
       filters: { kind: "expenses", assetCode: "USDC", keyword: "lunch" },
     });
 
-    expect(localStorage.getItem("mergepay.historyView")).toContain("USDC");
+    expect(localStorage.getItem("syncpay.historyView")).toContain("USDC");
 
     // A reload re-reads the same storage, so the view comes back as it was.
     expect(readHistoryView()).toEqual({
@@ -138,11 +138,11 @@ describe("persistence behaviour (#494)", () => {
   });
 
   it("falls back to the default history view for unusable payloads", () => {
-    localStorage.setItem("mergepay.historyView", "{not json");
+    localStorage.setItem("syncpay.historyView", "{not json");
     expect(readHistoryView()).toEqual(DEFAULT_HISTORY_VIEW);
 
     localStorage.setItem(
-      "mergepay.historyView",
+      "syncpay.historyView",
       JSON.stringify({ kind: 42, filters: { kind: "settlements", keyword: 7 } })
     );
     expect(readHistoryView()).toEqual({
@@ -150,7 +150,7 @@ describe("persistence behaviour (#494)", () => {
       filters: { kind: "settlements" },
     });
 
-    localStorage.setItem("mergepay.historyView", JSON.stringify("nope"));
+    localStorage.setItem("syncpay.historyView", JSON.stringify("nope"));
     expect(readHistoryView()).toEqual(DEFAULT_HISTORY_VIEW);
   });
 
@@ -228,11 +228,11 @@ describe("persistence behaviour (#494)", () => {
       expect(value).not.toContain(JWT);
     }
 
-    // The auth store's own key is `mergepay.token`, and #543 deliberately
+    // The auth store's own key is `syncpay.token`, and #543 deliberately
     // persists the *public* identity there so a reload keeps the wallet
     // address the login screen shows. What must never appear is the
     // credential: the bearer token lives in memory only.
-    const sessionEntry = localStorage.getItem("mergepay.token");
+    const sessionEntry = localStorage.getItem("syncpay.token");
     expect(sessionEntry).not.toBeNull();
     expect(sessionEntry).not.toContain(JWT);
     expect(Object.keys(JSON.parse(sessionEntry ?? "{}").state).sort()).toEqual([

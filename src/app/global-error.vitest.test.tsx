@@ -44,7 +44,7 @@ describe("GlobalError (#527)", () => {
     const { container } = render(<GlobalError error={errorFixture()} />);
 
     expect(screen.getByRole("alert")).toBeInTheDocument();
-    expect(screen.getByText(/Mergepay hit an error/i)).toBeInTheDocument();
+    expect(screen.getByText(/SyncPay hit an error/i)).toBeInTheDocument();
     // The boundary owns the whole document, so it must supply the shell.
     expect(container.querySelector("html")).toBeTruthy();
     expect(container.querySelector("body")).toBeTruthy();
@@ -69,7 +69,7 @@ describe("GlobalError (#527)", () => {
 
     expect(screen.getByText(/Minimum missing funds/)).toBeInTheDocument();
     expect(spy).toHaveBeenCalledWith(
-      "[mergepay] render error",
+      "[syncpay] render error",
       expect.objectContaining({ message: "Minimum missing funds: created by signing" })
     );
   });

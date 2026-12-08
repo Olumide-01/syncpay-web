@@ -132,7 +132,7 @@ export function deriveWalletStatus(
       kind: "disconnected",
       label: "Not connected",
       message:
-        "Freighter is installed but has not shared an account with Mergepay yet.",
+        "Freighter is installed but has not shared an account with SyncPay yet.",
       actionLabel: "Connect wallet",
       actionKind: "connect",
       tone: "butter",
@@ -163,7 +163,7 @@ export function deriveWalletStatus(
   return {
     kind: "connected",
     label: "Connected",
-    message: `Connected to ${expectedName}. Mergepay never sees your keys.`,
+    message: `Connected to ${expectedName}. SyncPay never sees your keys.`,
     actionLabel: null,
     actionKind: null,
     tone: "lime",

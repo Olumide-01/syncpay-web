@@ -31,7 +31,7 @@ interface AttachedPreview {
  * Neobrutalist file picker + drag-and-drop dropzone for an expense receipt.
  *
  * Supports click-to-browse and drag-and-drop, restricts to the image types
- * Mergepay accepts (JPG / PNG / WEBP), enforces the size ceiling, and compresses
+ * SyncPay accepts (JPG / PNG / WEBP), enforces the size ceiling, and compresses
  * large images in the browser before handing the file back to the parent for
  * upload.
  */

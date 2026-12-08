@@ -78,7 +78,7 @@ export const useGroupBudgetStore = create<GroupBudgetState>()(
         }),
     }),
     {
-      name: "mergepay:group-budgets",
+      name: "syncpay:group-budgets",
       version: 1,
     }
   )

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { GroupQRCode } from "./GroupQRCode";
 
 describe("GroupQRCode", () => {
-  const testUrl = "https://mergepay.app/join/TESTCODE";
+  const testUrl = "https://syncpay.app/join/TESTCODE";
 
   it("renders the QR code component with the invite URL", () => {
     render(<GroupQRCode inviteUrl={testUrl} />);

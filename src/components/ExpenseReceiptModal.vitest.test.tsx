@@ -18,7 +18,7 @@ vi.mock("qrcode.react", () => ({
 }));
 
 // Mock window.location
-const mockLocation = { origin: "https://app.mergepay.io" };
+const mockLocation = { origin: "https://app.syncpay.io" };
 Object.defineProperty(window, "location", { value: mockLocation, writable: true });
 
 const expense: Expense = {
@@ -207,7 +207,7 @@ describe("ExpenseReceiptModal", () => {
       const payload = writeText.mock.calls[0][0];
       expect(JSON.parse(payload)).toEqual(
         expect.objectContaining({
-          type: "mergepay_expense",
+          type: "syncpay_expense",
           id: "exp-1",
           title: "Dinner at the restaurant",
         })

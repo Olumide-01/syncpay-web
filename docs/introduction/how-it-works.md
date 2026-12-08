@@ -2,7 +2,7 @@
 
 Four steps, no exceptions:
 
-1. **Sign in with a wallet.** No email/password. Mergepay uses SEP-10:
+1. **Sign in with a wallet.** No email/password. SyncPay uses SEP-10:
    the API issues a challenge transaction, the user's Freighter wallet
    signs it, and that signature *is* the login. The user's Stellar public
    key is their identity in the app.
@@ -32,7 +32,7 @@ without leaving the app.
 The API never holds a private key that can move a user's money. Every
 money-moving endpoint returns an unsigned transaction envelope; the
 wallet signs locally; the API validates the returned signature matches
-the exact transaction it built before submitting. This is why Mergepay
+the exact transaction it built before submitting. This is why SyncPay
 can move real value without custodying it — and why the validation step
 in [Expense Share Lifecycle](../protocol/expense-share-lifecycle.md)
 matters as much as it does.

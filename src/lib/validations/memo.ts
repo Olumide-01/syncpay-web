@@ -1,5 +1,5 @@
 /**
- * Mergepay transaction memo validation.
+ * SyncPay transaction memo validation.
  *
  * Settlement payments carry a structured `MP:<code>` memo so the backend can
  * reconcile debts from the Stellar ledger without trusting off-chain state.
@@ -22,13 +22,13 @@ import { STELLAR_MEMO_MAX_BYTES } from "../memoValidation";
 export { SETTLEMENT_MEMO_PREFIX, STELLAR_MEMO_MAX_BYTES };
 
 /**
- * The Mergepay memo format: the literal `MP:` prefix followed by a
+ * The SyncPay memo format: the literal `MP:` prefix followed by a
  * reconciliation code of letters, digits, hyphens, and underscores.
  *
  * Anchored on both ends, so trailing newlines or a second `MP:` segment fail
  * rather than being silently trimmed into something that looks valid.
  */
-export const MERGEPAY_MEMO_REGEX = /^MP:[A-Za-z0-9_-]+$/;
+export const SYNCPAY_MEMO_REGEX = /^MP:[A-Za-z0-9_-]+$/;
 
 export interface MemoValidationResult {
   valid: boolean;
@@ -46,14 +46,14 @@ export function memoByteLength(memo: string): number {
 }
 
 /**
- * Validate a Mergepay settlement memo.
+ * Validate a SyncPay settlement memo.
  *
  * Accepts `null`/`undefined`/empty as "no memo" — the memo is optional on an
  * expense, and callers that want it mandatory check `valid` on a non-empty
  * value. Surrounding whitespace is tolerated (users paste with newlines);
- * anything else must match {@link MERGEPAY_MEMO_REGEX} byte for byte.
+ * anything else must match {@link SYNCPAY_MEMO_REGEX} byte for byte.
  */
-export function validateMergepayMemo(
+export function validateSyncPayMemo(
   memo: string | null | undefined,
   options: { required?: boolean } = {}
 ): MemoValidationResult {
@@ -81,7 +81,7 @@ export function validateMergepayMemo(
     };
   }
 
-  if (!MERGEPAY_MEMO_REGEX.test(trimmed)) {
+  if (!SYNCPAY_MEMO_REGEX.test(trimmed)) {
     // Distinguish "wrong prefix" from "bad characters" — the fix is different,
     // and a single generic message sends people editing the wrong half.
     if (!trimmed.startsWith(SETTLEMENT_MEMO_PREFIX)) {
@@ -106,34 +106,34 @@ export function validateMergepayMemo(
   };
 }
 
-/** Boolean form of {@link validateMergepayMemo}. */
-export function isValidMergepayMemo(memo: string | null | undefined): boolean {
-  return validateMergepayMemo(memo).valid;
+/** Boolean form of {@link validateSyncPayMemo}. */
+export function isValidSyncPayMemo(memo: string | null | undefined): boolean {
+  return validateSyncPayMemo(memo).valid;
 }
 
 /**
- * Build a Mergepay memo from a bare reconciliation code (no `MP:` prefix).
+ * Build a SyncPay memo from a bare reconciliation code (no `MP:` prefix).
  * Returns `null` when the code cannot produce a valid memo.
  */
-export function buildMergepayMemo(shortCode: string): string | null {
+export function buildSyncPayMemo(shortCode: string): string | null {
   const memo = `${SETTLEMENT_MEMO_PREFIX}${shortCode}`;
-  return validateMergepayMemo(memo).valid ? memo : null;
+  return validateSyncPayMemo(memo).valid ? memo : null;
 }
 
 /**
- * Zod schema for an optional Mergepay memo, sharing the exact error copy the
+ * Zod schema for an optional SyncPay memo, sharing the exact error copy the
  * pure validator produces. An empty string normalises to `undefined` so
  * "cleared the field" and "never filled it in" are the same value.
  */
-export const mergepayMemoSchema = z
+export const syncpayMemoSchema = z
   .string()
   .transform((value) => value.trim())
   .transform((value) => (value === "" ? undefined : value))
   .refine(
-    (value) => validateMergepayMemo(value).valid,
+    (value) => validateSyncPayMemo(value).valid,
     (value) => ({
       message:
-        validateMergepayMemo(value).error ??
-        "Memo is not a valid Mergepay settlement memo",
+        validateSyncPayMemo(value).error ??
+        "Memo is not a valid SyncPay settlement memo",
     })
   );

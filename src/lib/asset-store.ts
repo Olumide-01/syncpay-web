@@ -70,7 +70,7 @@ export const useAssetStore = create<AssetState>()(
       resetActiveAsset: () => set({ activeAsset: DEFAULT_ACTIVE_ASSET }),
     }),
     {
-      name: "mergepay.activeAsset",
+      name: "syncpay.activeAsset",
       storage: createJSONStorage(() => safeStorage()),
       version: 1,
       // Runs for empty storage too (persisted state is `undefined` there), so a

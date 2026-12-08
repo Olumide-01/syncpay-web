@@ -258,7 +258,7 @@ export function ReceiveQrModal({
                 <ScanLine className="h-6 w-6 text-grape" />
               </div>
               <p className="font-display text-xs font-bold uppercase tracking-wider text-ink/80">
-                Point your camera at a Mergepay or Stellar QR code
+                Point your camera at a SyncPay or Stellar QR code
               </p>
               <p className="text-[11px] text-ink/60">
                 Or paste the scanned payload below — raw G… address or payment URI.

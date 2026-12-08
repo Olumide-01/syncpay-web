@@ -51,7 +51,7 @@ export default function GlobalError({ error }: Props) {
               </span>
               <div>
                 <h1 className="font-display text-lg font-bold uppercase tracking-tight text-ink">
-                  Mergepay hit an error
+                  SyncPay hit an error
                 </h1>
                 <p className="text-xs text-ink/70">
                   Something unexpected broke the page before it could render.

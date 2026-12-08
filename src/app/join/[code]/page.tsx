@@ -59,7 +59,7 @@ export default function JoinByCodePage() {
     if (!parsed.ok || restoring) return;
     if (!token) {
       try {
-        sessionStorage.setItem("mergepay.pendingInvite", parsed.code);
+        sessionStorage.setItem("syncpay.pendingInvite", parsed.code);
       } catch {}
       router.replace("/login");
     }
@@ -164,10 +164,10 @@ export default function JoinByCodePage() {
         ) : invite ? (
           <>
             <h1 className="font-display text-2xl uppercase tracking-tight">
-              Join {invite.groupId ? "group" : "MergePay"}
+              Join {invite.groupId ? "group" : "SyncPay"}
             </h1>
             <p className="mt-3 text-sm text-ink/60">
-              You&apos;ve been invited to join a group on MergePay.
+              You&apos;ve been invited to join a group on SyncPay.
             </p>
 
             <div className="mt-5 space-y-3 text-left">

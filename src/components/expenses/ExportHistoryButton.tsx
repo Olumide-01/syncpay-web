@@ -124,7 +124,7 @@ export function ExportHistoryButton({
             </Button>
             <Button
               variant="outline"
-              onClick={() => exportExpenseJson(expenses, `mergepay-${groupId}.json`)}
+              onClick={() => exportExpenseJson(expenses, `syncpay-${groupId}.json`)}
               loading={isLoading}
               disabled={!hasExpenses}
             >JSON</Button>

@@ -50,7 +50,7 @@ const mockInvite = {
   id: "inv-1",
   groupId: "g1",
   code: "7QF3KD2P",
-  url: "https://mergepay.app/join/7QF3KD2P",
+  url: "https://syncpay.app/join/7QF3KD2P",
   expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
   maxUses: 5,
   uses: 2,

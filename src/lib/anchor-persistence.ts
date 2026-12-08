@@ -10,7 +10,7 @@
 
 import { useAuth } from "./auth-store";
 
-const STORAGE_KEY_PREFIX = "mergepay_anchor_ops_";
+const STORAGE_KEY_PREFIX = "syncpay_anchor_ops_";
 
 /**
  * Non-sensitive data we persist for an anchor operation.

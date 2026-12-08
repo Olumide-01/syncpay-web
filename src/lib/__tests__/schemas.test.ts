@@ -118,7 +118,7 @@ const invite = {
   id: "inv1",
   groupId: "g1",
   code: "abc123",
-  url: "https://mergepay.com/join/abc123",
+  url: "https://syncpay.com/join/abc123",
   expiresAt: null,
   maxUses: null,
   uses: 0,

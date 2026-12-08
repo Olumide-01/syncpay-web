@@ -159,7 +159,7 @@ describe("settlementPayloadSchema", () => {
     ).toBe(false);
   });
 
-  it("accepts a well-formed Mergepay memo", () => {
+  it("accepts a well-formed SyncPay memo", () => {
     expect(
       settlementPayloadSchema.safeParse({
         ...VALID_PAYLOAD,

@@ -12,7 +12,7 @@ export const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferencesState = {
   expenseRequested: true,
 };
 
-const NOTIFICATION_STORAGE_KEY = "mergepay:notification_preferences";
+const NOTIFICATION_STORAGE_KEY = "syncpay:notification_preferences";
 
 export function getStoredNotificationPreferences(): NotificationPreferencesState {
   if (typeof window === "undefined") {

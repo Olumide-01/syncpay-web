@@ -3,7 +3,7 @@
 /**
  * Wallet (Freighter) + SEP-10 helpers.
  *
- * Private keys never touch Mergepay. The API builds unsigned transaction
+ * Private keys never touch SyncPay. The API builds unsigned transaction
  * envelopes; the user's wallet signs them; the API submits and verifies.
  */
 
@@ -39,8 +39,8 @@ import type { WalletProbe } from "./walletReadiness";
 import type { WalletSnapshot } from "./walletSession";
 
 export const FREIGHTER_INSTALL_URL = "https://freighter.app";
-export const WALLET_CONNECTED_SESSION_KEY = "mergepay_wallet_connected";
-export const WALLET_ADDRESS_SESSION_KEY = "mergepay_last_connected_wallet";
+export const WALLET_CONNECTED_SESSION_KEY = "syncpay_wallet_connected";
+export const WALLET_ADDRESS_SESSION_KEY = "syncpay_last_connected_wallet";
 
 /**
  * Timeout wrapper for Freighter API promises.

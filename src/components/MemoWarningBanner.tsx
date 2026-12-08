@@ -4,7 +4,7 @@
  * MemoWarningBanner
  *
  * Prominent neobrutalist alert banner that warns users before signing or submitting
- * Stellar transactions if the required Mergepay reconciliation memo (`MP:<code>`)
+ * Stellar transactions if the required SyncPay reconciliation memo (`MP:<code>`)
  * is missing, malformed, exceeds byte capacity, or deviates from expected codes.
  *
  * Adheres to accessibility requirements with `role="alert"`, `aria-live="assertive"`,

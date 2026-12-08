@@ -323,7 +323,7 @@ describe("SettlementModal", () => {
 
     expect(await screen.findByText("Timed out")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /try again/i })).not.toBeInTheDocument();
-    // The signed payment already reached Mergepay, so the toast says it may still confirm.
+    // The signed payment already reached SyncPay, so the toast says it may still confirm.
     expect(toast.warning).toHaveBeenCalledWith(
       "Timed out",
       expect.objectContaining({ description: expect.stringContaining("may still go through") })

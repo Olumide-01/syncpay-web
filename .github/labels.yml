@@ -1,4 +1,4 @@
-# Project labels for mergepay-web.
+# Project labels for syncpay-web.
 # Create them in the repo (GitHub → Issues → Labels), or with the GitHub CLI.
 
 - name: "complexity: trivial"

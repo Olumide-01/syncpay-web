@@ -233,13 +233,13 @@ export function slugifyForFilename(value: string | null | undefined): string {
   return slug || "group";
 }
 
-/** `mergepay-<group>-history-20260927-134500.csv` */
+/** `syncpay-<group>-history-20260927-134500.csv` */
 export function buildHistoryExportFilename(
   group: string | null | undefined,
   fileFormat: HistoryExportFormat,
   now: Date = new Date()
 ): string {
-  return `mergepay-${slugifyForFilename(group)}-history-${format(now, "yyyyMMdd-HHmmss")}.${fileFormat}`;
+  return `syncpay-${slugifyForFilename(group)}-history-${format(now, "yyyyMMdd-HHmmss")}.${fileFormat}`;
 }
 
 export const EXPORT_MIME_TYPES: Record<HistoryExportFormat, string> = {

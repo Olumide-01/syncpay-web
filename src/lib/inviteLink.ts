@@ -208,7 +208,7 @@ export function generateInviteToken(options: {
 }
 
 export interface InviteLinkParts {
-  /** Absolute origin the link should point at, e.g. `https://mergepay.app`. */
+  /** Absolute origin the link should point at, e.g. `https://syncpay.app`. */
   baseUrl: string;
   /** Group the link admits the visitor to. */
   groupId: string;

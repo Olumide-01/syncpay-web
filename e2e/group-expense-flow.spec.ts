@@ -1,7 +1,7 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
 
 /**
- * End-to-end coverage for the core Mergepay journey (#491):
+ * End-to-end coverage for the core SyncPay journey (#491):
  *
  *   sign in → create a group → add a shared expense → verify the resulting
  *   member balances.

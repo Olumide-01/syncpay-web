@@ -8,7 +8,7 @@
  * checkout. The helpers are small and keep the bulk-settlement commit
  * self-contained on `origin/main`.
  *
- * TODO(mergepay-api): remove the inlined stroops helpers and re-import
+ * TODO(syncpay-api): remove the inlined stroops helpers and re-import
  * from `./split` once src/lib/split.ts (or a more dedicated stroops util)
  * lands on main. Drift between this copy and split.ts will silently break
  * the bulk path.
@@ -103,7 +103,7 @@ export function filterUnsettledShares(
 /**
  * Validate that every selected share resolves to the same settlement recipient.
  *
- * In Mergepay's data model the original `Expense.payerUserId` and the
+ * In SyncPay's data model the original `Expense.payerUserId` and the
  * `Settlement.toUserId` are the same user — the debtor (the caller) is
  * settling their share *to* the person who originally paid the bill.
  * Enforcing "all `payerUserId`s are equal" is therefore exactly the

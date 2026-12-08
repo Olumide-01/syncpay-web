@@ -203,7 +203,7 @@ async function request<T>(
       // Don't log the raw payload — it may carry billing/account data.
       if (process.env.NODE_ENV !== "production") {
         // eslint-disable-next-line no-console
-        console.warn(`[mergepay] response failed schema validation: ${path}`);
+        console.warn(`[syncpay] response failed schema validation: ${path}`);
       }
       throw new ApiValidationError();
     }

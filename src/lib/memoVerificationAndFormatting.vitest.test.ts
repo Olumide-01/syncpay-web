@@ -2,13 +2,13 @@ import { describe, it, expect } from "vitest";
 import {
   generateShortCode,
   buildSettlementMemo,
-  isValidMergepayMemo,
+  isValidSyncPayMemo,
   verifyTransactionMemo,
   detectMemoDeviations,
   formatExpenseMemo,
   parseExpenseMemo,
   stellarTextMemoSchema,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   STELLAR_MEMO_MAX_BYTES,
   PREFIX_BYTES,
   MAX_SHORT_CODE_BYTES,
@@ -28,7 +28,7 @@ describe("Memo Formatting and Verification Utilities Vitest Suite (#633)", () =>
       const emojiMemo = "MP:🍕";
       const bytes = new TextEncoder().encode(emojiMemo).length;
       expect(bytes).toBe(7);
-      expect(isValidMergepayMemo(emojiMemo)).toBe(false);
+      expect(isValidSyncPayMemo(emojiMemo)).toBe(false);
     });
   });
 
@@ -111,7 +111,7 @@ describe("Memo Formatting and Verification Utilities Vitest Suite (#633)", () =>
     });
   });
 
-  describe("isValidMergepayMemo", () => {
+  describe("isValidSyncPayMemo", () => {
     it.each([
       ["MP:dinner-8f3a", true],
       ["MP:a", true],
@@ -131,7 +131,7 @@ describe("Memo Formatting and Verification Utilities Vitest Suite (#633)", () =>
       ["MP:dinner 8f3a", false],
       [`MP:${"a".repeat(26)}`, false],
     ])("validates '%s' as %s", (memo, expected) => {
-      expect(isValidMergepayMemo(memo)).toBe(expected);
+      expect(isValidSyncPayMemo(memo)).toBe(expected);
     });
   });
 
@@ -228,17 +228,17 @@ describe("Memo Formatting and Verification Utilities Vitest Suite (#633)", () =>
     });
   });
 
-  describe("Zod schemas for Stellar and Mergepay memos", () => {
+  describe("Zod schemas for Stellar and SyncPay memos", () => {
     it("stellarTextMemoSchema validates string byte length <= 28", () => {
       expect(stellarTextMemoSchema.safeParse("Valid memo").success).toBe(true);
       expect(stellarTextMemoSchema.safeParse("a".repeat(28)).success).toBe(true);
       expect(stellarTextMemoSchema.safeParse("a".repeat(29)).success).toBe(false);
     });
 
-    it("mergepaySettlementMemoSchema validates MP: prefix and code format", () => {
-      expect(mergepaySettlementMemoSchema.safeParse("MP:settle-1234").success).toBe(true);
-      expect(mergepaySettlementMemoSchema.safeParse("settle-1234").success).toBe(false);
-      expect(mergepaySettlementMemoSchema.safeParse("MP:").success).toBe(false);
+    it("syncpaySettlementMemoSchema validates MP: prefix and code format", () => {
+      expect(syncpaySettlementMemoSchema.safeParse("MP:settle-1234").success).toBe(true);
+      expect(syncpaySettlementMemoSchema.safeParse("settle-1234").success).toBe(false);
+      expect(syncpaySettlementMemoSchema.safeParse("MP:").success).toBe(false);
     });
   });
 });

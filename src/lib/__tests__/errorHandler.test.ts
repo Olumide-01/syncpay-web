@@ -134,7 +134,7 @@ describe("logRenderError", () => {
       logRenderError(new Error("render exploded"), { componentStack: "\n    at Bomb" })
     );
     assert.strictEqual(calls.length, 1);
-    assert.strictEqual(calls[0][0], "[mergepay] render error");
+    assert.strictEqual(calls[0][0], "[syncpay] render error");
     assert.deepEqual(calls[0][1], {
       name: "Error",
       message: "render exploded",

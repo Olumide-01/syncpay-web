@@ -104,7 +104,7 @@ export function SettlementConfirmation({
       {/* Security notice */}
       <p className="flex items-center gap-1.5 text-xs text-ink/50">
         <Info className="h-3 w-3 shrink-0" aria-hidden="true" />
-        Mergepay builds the payment. Your keys never leave your wallet.
+        SyncPay builds the payment. Your keys never leave your wallet.
       </p>
     </div>
   );

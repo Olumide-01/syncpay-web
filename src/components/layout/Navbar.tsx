@@ -23,7 +23,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2.5">
           <Logo className="h-8 w-8" />
           <span className="font-display text-xl font-black uppercase tracking-tight">
-            Mergepay
+            SyncPay
           </span>
         </Link>
 

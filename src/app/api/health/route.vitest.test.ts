@@ -85,7 +85,7 @@ describe("GET /api/health", () => {
 
   // -- degraded paths --------------------------------------------------------
 
-  it("returns status 'degraded' when mergepay-api is unreachable", async () => {
+  it("returns status 'degraded' when syncpay-api is unreachable", async () => {
     global.fetch = vi
       .fn()
       .mockRejectedValueOnce(new TypeError("fetch failed")) // api probe

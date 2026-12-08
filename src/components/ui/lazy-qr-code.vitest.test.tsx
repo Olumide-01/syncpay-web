@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { QRCodeSVG } from "./lazy-qr-code";
 
-const VALUE = "https://mergepay.app/join/7QF3KD2P";
+const VALUE = "https://syncpay.app/join/7QF3KD2P";
 
 describe("lazy QRCodeSVG", () => {
   // Runs first: once the chunk is in the module cache the skeleton is skipped.

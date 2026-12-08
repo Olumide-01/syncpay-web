@@ -1,7 +1,7 @@
 # Economic Model
 
-Mergepay charges no protocol fee. The only cost of using it is the
-Stellar network's own transaction fee. Mergepay builds each payment at
+SyncPay charges no protocol fee. The only cost of using it is the
+Stellar network's own transaction fee. SyncPay builds each payment at
 twice the network base fee — `BASE_FEE` is 100 stroops, so a settlement
 transaction is set to 200 stroops (0.00002 XLM), a small premium over the
 minimum to help the transaction clear during surge pricing. At a few
@@ -34,9 +34,9 @@ have signed, which could be minutes or days depending on how responsive
 the group's other signers are. See
 [Multisig Withdrawals & Risk](../for-treasury-admins/multisig-withdrawals-and-risk.md).
 
-## What Mergepay doesn't do
+## What SyncPay doesn't do
 No yield, no lending, no liquidity pool, no Soroban smart contracts —
-settlement only. Mergepay holds no funds and runs no contract on-chain;
+settlement only. SyncPay holds no funds and runs no contract on-chain;
 it's an off-chain coordinator that builds ordinary Stellar payments. If a
 future version adds treasury yield (say, parking idle group funds in a
 lending protocol), that's a materially different trust model than what's

@@ -4,7 +4,7 @@ import {
   type StellarNetwork,
 } from "@/lib/explorer";
 import { shortHash } from "@/lib/format";
-import { validateMergepayMemo } from "@/lib/validations/memo";
+import { validateSyncPayMemo } from "@/lib/validations/memo";
 
 export { CONFIGURED_NETWORK, shortHash, type StellarNetwork };
 
@@ -13,7 +13,7 @@ export function explorerTxUrl(
   txHash: string | null | undefined,
   network: StellarNetwork = CONFIGURED_NETWORK
 ) {
-  const result = validateMergepayMemo(memo, { required: true });
+  const result = validateSyncPayMemo(memo, { required: true });
   return {
     ...result,
     txUrl: buildExplorerTxUrl(txHash, network),

@@ -9,7 +9,7 @@
 - [ ] `npm run build` succeeds
 - [ ] Verified on mobile widths
 - [ ] No secrets committed
-- [ ] API contract changes mirrored in `mergepay-api` (if any)
+- [ ] API contract changes mirrored in `syncpay-api` (if any)
 
 ## Screenshots / demo
 

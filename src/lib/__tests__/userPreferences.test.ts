@@ -41,7 +41,7 @@ describe("User Preferences Persistence", () => {
   });
 
   it("handles corrupted JSON gracefully by returning defaults", () => {
-    store["mergepay.user_preferences"] = "{bad-json}";
+    store["syncpay.user_preferences"] = "{bad-json}";
     const prefs = getStoredUserPreferences();
     assert.deepEqual(prefs, DEFAULT_USER_PREFERENCES);
   });

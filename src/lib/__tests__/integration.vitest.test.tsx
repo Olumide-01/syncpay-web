@@ -39,7 +39,7 @@ import {
   PREFIX_BYTES,
 } from "@/lib/memoValidation";
 import {
-  isValidMergepayMemo,
+  isValidSyncPayMemo,
   verifyTransactionMemo,
 } from "@/lib/memo";
 import {
@@ -577,15 +577,15 @@ describe("Settlement Memo Formatting", () => {
     assert.equal(PREFIX_BYTES + MAX_SHORT_CODE_BYTES, STELLAR_MEMO_MAX_BYTES);
   });
 
-  it("isValidMergepayMemo accepts valid MP: memos", () => {
-    assert.equal(isValidMergepayMemo("MP:dinner-8f3a"), true);
-    assert.equal(isValidMergepayMemo("MP:123-abc"), true);
+  it("isValidSyncPayMemo accepts valid MP: memos", () => {
+    assert.equal(isValidSyncPayMemo("MP:dinner-8f3a"), true);
+    assert.equal(isValidSyncPayMemo("MP:123-abc"), true);
   });
 
-  it("isValidMergepayMemo rejects non-MP: memos", () => {
-    assert.equal(isValidMergepayMemo("dinner-8f3a"), false);
-    assert.equal(isValidMergepayMemo(null), false);
-    assert.equal(isValidMergepayMemo(""), false);
+  it("isValidSyncPayMemo rejects non-MP: memos", () => {
+    assert.equal(isValidSyncPayMemo("dinner-8f3a"), false);
+    assert.equal(isValidSyncPayMemo(null), false);
+    assert.equal(isValidSyncPayMemo(""), false);
   });
 
   it("verifyTransactionMemo validates valid MP: memos", () => {

@@ -14,7 +14,7 @@ export const DEFAULT_USER_PREFERENCES: UserPreferences = {
   defaultCurrency: "USD",
 };
 
-const PREFERENCES_STORAGE_KEY = "mergepay.user_preferences";
+const PREFERENCES_STORAGE_KEY = "syncpay.user_preferences";
 
 export function getStoredUserPreferences(): UserPreferences {
   if (typeof window === "undefined") {

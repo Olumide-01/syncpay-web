@@ -29,7 +29,7 @@ import type {
   ConfirmSettlementRequest,
   CreateSettlementRequest,
 } from "../types";
-import { mergepayMemoSchema } from "./memo";
+import { syncpayMemoSchema } from "./memo";
 
 /** Stellar supports 7 decimal places (1 stroop = 10^-7). */
 export const SETTLEMENT_AMOUNT_DECIMALS = 7;
@@ -121,7 +121,7 @@ export const settlementPayloadSchema = z.object({
   amount: settlementAmountSchema,
   assetCode: settlementAssetCodeSchema,
   assetIssuer: settlementAssetIssuerSchema,
-  memo: mergepayMemoSchema.nullable().optional(),
+  memo: syncpayMemoSchema.nullable().optional(),
 });
 
 export type SettlementPayload = z.infer<typeof settlementPayloadSchema>;

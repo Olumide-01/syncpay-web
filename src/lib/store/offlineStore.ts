@@ -119,7 +119,7 @@ export const useOfflineStore = create<OfflineSyncState>()(
       clearAll: () => set({ drafts: [] }),
     }),
     {
-      name: "mergepay:offline-sync",
+      name: "syncpay:offline-sync",
       // Only the queue is persisted — connectivity and actions are derived
       // or re-created on boot.
       partialize: (state) => ({ drafts: state.drafts }),

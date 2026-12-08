@@ -1,6 +1,6 @@
 /**
- * Memo verification helper functions and re-exports for Mergepay payments.
- * Enforces Stellar ledger constraints and the Mergepay `MP:<code>` convention.
+ * Memo verification helper functions and re-exports for SyncPay payments.
+ * Enforces Stellar ledger constraints and the SyncPay `MP:<code>` convention.
  *
  * @module lib/memo
  */
@@ -17,7 +17,7 @@ import {
   extractExpenseReferenceFromMemo,
   extractSettlementFromTransactionPayload,
   stellarTextMemoSchema,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   EXPENSE_MEMO_REGEX,
   expenseMemoSchema,
   formatExpenseMemo,
@@ -47,7 +47,7 @@ export {
   extractExpenseReferenceFromMemo,
   extractSettlementFromTransactionPayload,
   stellarTextMemoSchema,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   EXPENSE_MEMO_REGEX,
   expenseMemoSchema,
   formatExpenseMemo,
@@ -79,21 +79,21 @@ export interface MemoVerificationResult {
 }
 
 /**
- * Regex validating standard Mergepay `MP:<code>` structure.
+ * Regex validating standard SyncPay `MP:<code>` structure.
  * Prefix is "MP:", followed by 1 to 25 ASCII alphanumeric/hyphen characters.
  */
-export const MERGEPAY_MEMO_REGEX = /^MP:[a-z0-9-]+$/i;
+export const SYNCPAY_MEMO_REGEX = /^MP:[a-z0-9-]+$/i;
 
 /**
- * Checks whether a given string adheres to the Mergepay `MP:<code>` format.
+ * Checks whether a given string adheres to the SyncPay `MP:<code>` format.
  */
-export function isValidMergepayMemo(memo: string | null | undefined): boolean {
+export function isValidSyncPayMemo(memo: string | null | undefined): boolean {
   if (!memo) return false;
   const trimmed = memo.trim();
   if (!trimmed.startsWith(SETTLEMENT_MEMO_PREFIX)) return false;
   const shortCode = trimmed.slice(SETTLEMENT_MEMO_PREFIX.length);
   if (!shortCode || shortCode.length > MAX_SHORT_CODE_BYTES) return false;
-  return MERGEPAY_MEMO_REGEX.test(trimmed) && new TextEncoder().encode(trimmed).length <= STELLAR_MEMO_MAX_BYTES;
+  return SYNCPAY_MEMO_REGEX.test(trimmed) && new TextEncoder().encode(trimmed).length <= STELLAR_MEMO_MAX_BYTES;
 }
 
 /**
@@ -194,7 +194,7 @@ export function verifyTransactionMemo(
     isValid: true,
     severity: "none",
     title: "Valid Settlement Memo",
-    message: "Memo conforms to Mergepay on-chain reconciliation requirements.",
+    message: "Memo conforms to SyncPay on-chain reconciliation requirements.",
     suggestedMemo,
     byteLength,
   };

@@ -104,7 +104,7 @@ describe("inviteJoinPath", () => {
 
 describe("isSafeInviteUrl", () => {
   it("accepts https and http share links", () => {
-    assert.equal(isSafeInviteUrl("https://mergepay.app/join/7QF3KD2P"), true);
+    assert.equal(isSafeInviteUrl("https://syncpay.app/join/7QF3KD2P"), true);
     assert.equal(isSafeInviteUrl("http://localhost:3000/join/7QF3KD2P"), true);
   });
 
@@ -115,13 +115,13 @@ describe("isSafeInviteUrl", () => {
   });
 
   it("rejects URLs carrying embedded credentials", () => {
-    assert.equal(isSafeInviteUrl("https://user:secret@mergepay.app/join/A"), false);
+    assert.equal(isSafeInviteUrl("https://user:secret@syncpay.app/join/A"), false);
   });
 
   it("rejects unparseable, empty and oversized values", () => {
     assert.equal(isSafeInviteUrl("not a url"), false);
     assert.equal(isSafeInviteUrl(""), false);
-    assert.equal(isSafeInviteUrl(`https://mergepay.app/${"a".repeat(3000)}`), false);
+    assert.equal(isSafeInviteUrl(`https://syncpay.app/${"a".repeat(3000)}`), false);
     assert.equal(isSafeInviteUrl(undefined), false);
     assert.equal(isSafeInviteUrl(123), false);
   });
@@ -234,11 +234,11 @@ describe("isSafeInviteUrl — additional cases", () => {
   });
 
   it("accepts URLs with query parameters", () => {
-    assert.equal(isSafeInviteUrl("https://mergepay.app/join/ABC?ref=share"), true);
+    assert.equal(isSafeInviteUrl("https://syncpay.app/join/ABC?ref=share"), true);
   });
 
   it("rejects URLs with fragment identifiers containing code", () => {
-    assert.equal(isSafeInviteUrl("https://mergepay.app/join#7QF3KD2P"), true);
+    assert.equal(isSafeInviteUrl("https://syncpay.app/join#7QF3KD2P"), true);
   });
 });
 
@@ -289,11 +289,11 @@ describe("generateInviteToken", () => {
 describe("buildInviteLink", () => {
   it("carries both the group id and the access token", () => {
     const link = buildInviteLink({
-      baseUrl: "https://mergepay.app",
+      baseUrl: "https://syncpay.app",
       groupId: "grp_7f3a",
       token: "7QF3KD2P",
     });
-    assert.equal(link, "https://mergepay.app/join/7QF3KD2P?group=grp_7f3a");
+    assert.equal(link, "https://syncpay.app/join/7QF3KD2P?group=grp_7f3a");
   });
 
   it("accepts http origins for local development", () => {
@@ -308,7 +308,7 @@ describe("buildInviteLink", () => {
   it("rejects a token that does not parse instead of interpolating it", () => {
     assert.equal(
       buildInviteLink({
-        baseUrl: "https://mergepay.app",
+        baseUrl: "https://syncpay.app",
         groupId: "g1",
         token: "../../etc/passwd",
       }),
@@ -316,7 +316,7 @@ describe("buildInviteLink", () => {
     );
     assert.equal(
       buildInviteLink({
-        baseUrl: "https://mergepay.app",
+        baseUrl: "https://syncpay.app",
         groupId: "g1",
         token: "",
       }),
@@ -327,7 +327,7 @@ describe("buildInviteLink", () => {
   it("rejects a malformed group id", () => {
     assert.equal(
       buildInviteLink({
-        baseUrl: "https://mergepay.app",
+        baseUrl: "https://syncpay.app",
         groupId: "../../admin",
         token: "ABCD1234",
       }),
@@ -335,7 +335,7 @@ describe("buildInviteLink", () => {
     );
     assert.equal(
       buildInviteLink({
-        baseUrl: "https://mergepay.app",
+        baseUrl: "https://syncpay.app",
         groupId: "",
         token: "ABCD1234",
       }),
@@ -361,7 +361,7 @@ describe("buildInviteLink", () => {
   it("round-trips the generated token through the join path parser", () => {
     const token = generateInviteToken();
     const link = buildInviteLink({
-      baseUrl: "https://mergepay.app",
+      baseUrl: "https://syncpay.app",
       groupId: "g1",
       token,
     });

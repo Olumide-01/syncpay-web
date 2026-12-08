@@ -3,7 +3,7 @@ import { expect, test as base, type Page, type Route } from "@playwright/test";
 /**
  * Shared, fully offline harness for specs that need a signed-in user (#723).
  *
- * The same moving parts `group-smoke.spec.ts` builds inline — a fake MergePay
+ * The same moving parts `group-smoke.spec.ts` builds inline — a fake SyncPay
  * API behind `/api/**`, a stand-in for the Freighter extension, a Horizon
  * answer for the trustline banner — packaged as a Playwright fixture so a spec
  * gets them by asking for `api`. Every test gets its own fake, so no state
@@ -99,11 +99,11 @@ function sessionToken(userId: string): string {
 // ---------------------------------------------------------------------------
 
 /**
- * The slice of the MergePay API the dashboard and groups pages read: session,
+ * The slice of the SyncPay API the dashboard and groups pages read: session,
  * the group list, group creation and an (empty) group detail. Groups created
  * through `POST /api/groups` are returned by the following `GET`s.
  */
-export class FakeMergePayApi {
+export class FakeSyncPayApi {
   private readonly groups = new Map<string, GroupRecord>();
   private readonly failures: Failure[] = [];
   private sequence = 0;
@@ -393,7 +393,7 @@ function horizonAccount(route: Route): Promise<void> {
   });
 }
 
-async function mountFakes(page: Page, api: FakeMergePayApi): Promise<void> {
+async function mountFakes(page: Page, api: FakeSyncPayApi): Promise<void> {
   // Playwright tries the most recently registered route first, so the
   // catch-all for other hosts goes in before the specific handlers. Patterns
   // rather than predicate functions: a function makes Playwright intercept
@@ -426,14 +426,14 @@ export async function signIn(page: Page): Promise<void> {
 }
 
 /**
- * `test` with an offline MergePay behind every page. The fakes are installed
+ * `test` with an offline SyncPay behind every page. The fakes are installed
  * for every test (`auto`), whether or not it asks for `api`; after the test,
  * any endpoint the fake did not know fails it.
  */
-export const test = base.extend<{ api: FakeMergePayApi }>({
+export const test = base.extend<{ api: FakeSyncPayApi }>({
   api: [
     async ({ page }, use) => {
-      const api = new FakeMergePayApi();
+      const api = new FakeSyncPayApi();
       await mountFakes(page, api);
       await use(api);
       expect(

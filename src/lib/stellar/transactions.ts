@@ -15,7 +15,7 @@
 
 import * as StellarSdk from "@stellar/stellar-sdk";
 import { SETTLEMENT_MEMO_PREFIX } from "../constants";
-import { buildMergepayMemo, validateMergepayMemo } from "../validations/memo";
+import { buildSyncPayMemo, validateSyncPayMemo } from "../validations/memo";
 import { toStroops } from "../split";
 import type { Settlement } from "../types";
 
@@ -63,14 +63,14 @@ export class SettlementVerificationError extends Error {
 /**
  * Normalize a reconciliation code (or an existing memo) into the `MP:<code>`
  * text memo. Throws `SettlementVerificationError` when the result would not
- * be a valid Mergepay memo (bad characters, over 28 bytes, empty code).
+ * be a valid SyncPay memo (bad characters, over 28 bytes, empty code).
  */
 export function formatSettlementMemo(codeOrMemo: string): string {
   const trimmed = codeOrMemo.trim();
   const code = trimmed.toUpperCase().startsWith(SETTLEMENT_MEMO_PREFIX.toUpperCase())
     ? trimmed.slice(SETTLEMENT_MEMO_PREFIX.length)
     : trimmed;
-  const memo = buildMergepayMemo(code);
+  const memo = buildSyncPayMemo(code);
   if (!memo) {
     throw new SettlementVerificationError(
       "memo_malformed",
@@ -83,7 +83,7 @@ export function formatSettlementMemo(codeOrMemo: string): string {
 /** True when `memo` is a well-formed `MP:<code>` memo that fits on-chain. */
 export function isSettlementMemo(memo: string | null | undefined): memo is string {
   // Unlike an expense memo, a settlement memo is mandatory.
-  return validateMergepayMemo(memo, { required: true }).valid;
+  return validateSyncPayMemo(memo, { required: true }).valid;
 }
 
 // ---------------------------------------------------------------------------
@@ -265,7 +265,7 @@ export function verifySettlementEnvelope(envelope: SettlementEnvelope, expected:
   if (!isSettlementMemo(expected.memo)) {
     throw new SettlementVerificationError(
       "memo_malformed",
-      "Mergepay did not return a valid MP: reconciliation memo for this settlement."
+      "SyncPay did not return a valid MP: reconciliation memo for this settlement."
     );
   }
   if (!envelope.memo) {

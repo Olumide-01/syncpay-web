@@ -28,7 +28,7 @@ async function readUpstreamError(
  * POST /api/auth/login
  *
  * Rate-limited (10 / minute / IP) verifier for SEP-10 signed challenge
- * transactions. Forwards to mergepay-api's `/auth/verify` so the
+ * transactions. Forwards to syncpay-api's `/auth/verify` so the
  * upstream continues to own identity issuance and account creation.
  *
  * Returns the canonical `{ token, user }` payload on success. All

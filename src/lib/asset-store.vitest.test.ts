@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-const STORAGE_KEY = "mergepay.activeAsset";
+const STORAGE_KEY = "syncpay.activeAsset";
 
 /**
  * Re-import the store so it rehydrates from whatever is currently in

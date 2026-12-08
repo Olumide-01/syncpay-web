@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
 /**
- * End-to-end coverage for the journey Mergepay exists for (#540): sign in with
+ * End-to-end coverage for the journey SyncPay exists for (#540): sign in with
  * Freighter, create a group, record an expense, and read the balances and
  * settlement paths that fall out of the split. It also covers the two rules
  * #544 and #543 added underneath it — an amount field that refuses a precision
@@ -195,7 +195,7 @@ async function installFreighter(page: Page): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// The backend: an in-memory Mergepay that actually does the split maths
+// The backend: an in-memory SyncPay that actually does the split maths
 // ---------------------------------------------------------------------------
 
 interface FakeGroup {
@@ -717,7 +717,7 @@ test.describe("group creation and expense splitting", () => {
     // What reached storage is public identity and nothing else: no credential,
     // no signature, no session flag a tampered payload could re-mint.
     const persisted = await page.evaluate(() =>
-      JSON.parse(localStorage.getItem("mergepay.token") ?? "{}")
+      JSON.parse(localStorage.getItem("syncpay.token") ?? "{}")
     );
     expect(Object.keys(persisted.state).sort()).toEqual([
       "lastAuthenticatedAt",

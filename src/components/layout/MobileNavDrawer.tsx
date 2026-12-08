@@ -72,7 +72,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
           >
             <div className="flex items-center justify-between p-4 border-b-3 border-ink">
               <span className="font-display text-xl font-black uppercase tracking-tight">
-                Mergepay
+                SyncPay
               </span>
               <button
                 onClick={onClose}

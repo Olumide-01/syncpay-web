@@ -152,13 +152,13 @@ function sessionToken(userId: string): string {
 }
 
 /**
- * A minimal, in-process MergePay API: groups, invites, membership and the
+ * A minimal, in-process SyncPay API: groups, invites, membership and the
  * empty expense/balance reads the detail page makes. Only the endpoints this
  * journey touches are implemented; anything else is recorded in `unexpected`
  * and answered 404, so a UI change that starts calling a new endpoint shows
  * up as a named failure instead of a silent pass.
  */
-class FakeMergePayApi {
+class FakeSyncPayApi {
   private readonly groups = new Map<string, GroupRecord>();
   private readonly invites = new Map<string, InviteRecord>();
   private sequence = 0;
@@ -570,7 +570,7 @@ async function mockHorizon(page: Page): Promise<void> {
 /** Put one context's user behind the shared fake. */
 async function mountJourney(
   page: Page,
-  api: FakeMergePayApi,
+  api: FakeSyncPayApi,
   user: FakeUser = ALICE
 ): Promise<void> {
   await mockFreighter(page);
@@ -678,7 +678,7 @@ function trackPageErrors(page: Page): string[] {
 
 test.describe("group creation and member invitation", () => {
   test("creates a group and lands on its detail page", async ({ page }) => {
-    const api = new FakeMergePayApi();
+    const api = new FakeSyncPayApi();
     const pageErrors = trackPageErrors(page);
     await mountJourney(page, api);
 
@@ -719,7 +719,7 @@ test.describe("group creation and member invitation", () => {
   test("validates the group name inline and blocks invalid submissions", async ({
     page,
   }) => {
-    const api = new FakeMergePayApi();
+    const api = new FakeSyncPayApi();
     await mountJourney(page, api);
     await openGroupsPage(page);
 
@@ -765,7 +765,7 @@ test.describe("group creation and member invitation", () => {
   test("generates an invite link and code with usage limits", async ({
     page,
   }) => {
-    const api = new FakeMergePayApi();
+    const api = new FakeSyncPayApi();
     await mountJourney(page, api);
     await openGroupsPage(page);
     const groupId = await createGroup(page, { name: "Weekend plans" });
@@ -821,7 +821,7 @@ test.describe("group creation and member invitation", () => {
   test("accepts a member invite address/code after validating it", async ({
     page,
   }) => {
-    const api = new FakeMergePayApi();
+    const api = new FakeSyncPayApi();
     await mountJourney(page, api);
     await openGroupsPage(page);
 

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   generateShortCode,
   buildSettlementMemo,
-  isValidMergepayMemo,
+  isValidSyncPayMemo,
   verifyTransactionMemo,
   validateMemo,
   validateShortCode,
@@ -11,7 +11,7 @@ import {
   formatExpenseMemo,
   parseExpenseMemo,
   stellarTextMemoSchema,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   STELLAR_MEMO_MAX_BYTES,
   PREFIX_BYTES,
   MAX_SHORT_CODE_BYTES,
@@ -31,7 +31,7 @@ describe("Memo Formatting and Verification Utilities (#633)", () => {
       const emojiMemo = "MP:🍕";
       const bytes = new TextEncoder().encode(emojiMemo).length;
       assert.equal(bytes, 7);
-      assert.equal(isValidMergepayMemo(emojiMemo), false);
+      assert.equal(isValidSyncPayMemo(emojiMemo), false);
     });
   });
 
@@ -118,7 +118,7 @@ describe("Memo Formatting and Verification Utilities (#633)", () => {
     });
   });
 
-  describe("isValidMergepayMemo", () => {
+  describe("isValidSyncPayMemo", () => {
     const memoCases: [string | null | undefined, boolean][] = [
       ["MP:dinner-8f3a", true],
       ["MP:a", true],
@@ -141,7 +141,7 @@ describe("Memo Formatting and Verification Utilities (#633)", () => {
 
     for (const [memo, expected] of memoCases) {
       it(`validates '${memo}' as ${expected}`, () => {
-        assert.equal(isValidMergepayMemo(memo), expected);
+        assert.equal(isValidSyncPayMemo(memo), expected);
       });
     }
   });
@@ -239,17 +239,17 @@ describe("Memo Formatting and Verification Utilities (#633)", () => {
     });
   });
 
-  describe("Zod schemas for Stellar and Mergepay memos", () => {
+  describe("Zod schemas for Stellar and SyncPay memos", () => {
     it("stellarTextMemoSchema validates string byte length <= 28", () => {
       assert.equal(stellarTextMemoSchema.safeParse("Valid memo").success, true);
       assert.equal(stellarTextMemoSchema.safeParse("a".repeat(28)).success, true);
       assert.equal(stellarTextMemoSchema.safeParse("a".repeat(29)).success, false);
     });
 
-    it("mergepaySettlementMemoSchema validates MP: prefix and code format", () => {
-      assert.equal(mergepaySettlementMemoSchema.safeParse("MP:settle-1234").success, true);
-      assert.equal(mergepaySettlementMemoSchema.safeParse("settle-1234").success, false);
-      assert.equal(mergepaySettlementMemoSchema.safeParse("MP:").success, false);
+    it("syncpaySettlementMemoSchema validates MP: prefix and code format", () => {
+      assert.equal(syncpaySettlementMemoSchema.safeParse("MP:settle-1234").success, true);
+      assert.equal(syncpaySettlementMemoSchema.safeParse("settle-1234").success, false);
+      assert.equal(syncpaySettlementMemoSchema.safeParse("MP:").success, false);
     });
   });
 });

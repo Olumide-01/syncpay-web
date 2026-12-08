@@ -29,7 +29,7 @@ test.describe("landing page", () => {
 
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /mergepay/i
+      /syncpay/i
     );
 
     // The sticky header is the first thing that identifies the site as ours:
@@ -63,7 +63,7 @@ test.describe("landing page", () => {
     );
     await expect(nav.getByRole("link", { name: /repo/i })).toHaveAttribute(
       "href",
-      /github\.com\/mergepay\/mergepay-web/
+      /github\.com\/syncpay\/syncpay-web/
     );
 
     await page.locator('header a[href="/login"]').click();
@@ -86,7 +86,7 @@ test.describe("theme rendering", () => {
     // …and an explicit choice overrides it on the next load.
     await page.addInitScript(() => {
       try {
-        localStorage.setItem("mergepay-theme", "dark");
+        localStorage.setItem("syncpay-theme", "dark");
       } catch {
         // storage disabled — the page falls back to the system theme
       }

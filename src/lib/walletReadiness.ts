@@ -144,7 +144,7 @@ export function evaluateWalletReadiness(
       code: "wallet_disconnected",
       title: "Wallet not connected",
       detail:
-        "Connect Freighter and share an account with Mergepay before settling.",
+        "Connect Freighter and share an account with SyncPay before settling.",
       recovery: "connect_wallet",
     };
   }
@@ -169,7 +169,7 @@ export function evaluateWalletReadiness(
       ready: false,
       code: "network_mismatch",
       title: "Wrong network selected",
-      detail: `Mergepay settles on ${expectedLabel}, but Freighter is set to ${walletNetwork}. Switch networks in Freighter to continue.`,
+      detail: `SyncPay settles on ${expectedLabel}, but Freighter is set to ${walletNetwork}. Switch networks in Freighter to continue.`,
       recovery: "switch_network",
     };
   }

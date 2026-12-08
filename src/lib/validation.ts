@@ -393,7 +393,7 @@ const payloadAmountSchema = z
  * Runtime validation for group expense creation payloads (#315).
  *
  * Catches malformed amounts, invalid asset codes, and splits that do not
- * add up *before* a request is dispatched to mergepay-api:
+ * add up *before* a request is dispatched to syncpay-api:
  *
  * - `description`, when provided, must be a non-empty string;
  * - `amount` must be > 0 with at most 7 decimal places (Stellar precision),

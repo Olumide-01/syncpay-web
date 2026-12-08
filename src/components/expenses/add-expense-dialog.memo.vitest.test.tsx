@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AddExpenseDialog } from "./add-expense-dialog";
 import type { GroupMember } from "@/lib/types";
-import { validateMergepayMemo } from "@/lib/validations/memo";
+import { validateSyncPayMemo } from "@/lib/validations/memo";
 
 /**
  * The memo field is validated by `expenseFormSchema` and surfaced through the
@@ -135,7 +135,7 @@ describe("AddExpenseDialog — memo field", () => {
     fireEvent.blur(input);
 
     const message = memoMessage();
-    expect(message?.textContent).toBe(validateMergepayMemo("dinner 1a2b").error);
+    expect(message?.textContent).toBe(validateSyncPayMemo("dinner 1a2b").error);
     expect(message).toHaveAttribute("role", "alert");
     expect(input).toHaveAttribute("aria-invalid", "true");
   });

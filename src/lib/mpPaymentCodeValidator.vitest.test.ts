@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   validateShortCode,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   stellarTextMemoSchema,
   STELLAR_MEMO_MAX_BYTES,
   MAX_SHORT_CODE_BYTES,
@@ -22,8 +22,8 @@ describe("Stellar MP payment code memo validator (#625)", () => {
   });
 
   it("enforces MP: prefix and 28-byte UTF-8 constraint via Zod schemas", () => {
-    expect(mergepaySettlementMemoSchema.safeParse("MP:rent-2026").success).toBe(true);
-    expect(mergepaySettlementMemoSchema.safeParse("rent-2026").success).toBe(false);
+    expect(syncpaySettlementMemoSchema.safeParse("MP:rent-2026").success).toBe(true);
+    expect(syncpaySettlementMemoSchema.safeParse("rent-2026").success).toBe(false);
     expect(
       stellarTextMemoSchema.safeParse("a".repeat(STELLAR_MEMO_MAX_BYTES + 1)).success
     ).toBe(false);

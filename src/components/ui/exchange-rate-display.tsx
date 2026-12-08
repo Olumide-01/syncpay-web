@@ -33,7 +33,7 @@ export interface ExchangeRateDisplayProps {
 /**
  * ExchangeRateDisplay Component
  *
- * Neobrutalist exchange rate indicator conforming to the Mergepay design system.
+ * Neobrutalist exchange rate indicator conforming to the SyncPay design system.
  * Displays real-time or indicative conversion rates between fiat and crypto assets,
  * with clear fallback indicators when offline or when external rate APIs fail.
  */

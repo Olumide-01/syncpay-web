@@ -6,10 +6,10 @@
  *   - Parsing and code extraction (`parseSettlementMemo`,
  *     `extractExpenseReferenceFromMemo`,
  *     `extractSettlementFromTransactionPayload`)
- *   - High-level UI helpers (`verifyTransactionMemo`, `isValidMergepayMemo`)
+ *   - High-level UI helpers (`verifyTransactionMemo`, `isValidSyncPayMemo`)
  *   - Input sanitization (`sanitizeMemoInput`)
  *   - Zod schema boundaries (`stellarTextMemoSchema`,
- *     `mergepaySettlementMemoSchema`)
+ *     `syncpaySettlementMemoSchema`)
  *   - Structural consistency across validators, builder, and Zod schemas
  *   - Edge cases: boundary IDs, special characters, multi-byte UTF-8,
  *     control characters, and various ID lengths
@@ -29,7 +29,7 @@ import {
   extractExpenseReferenceFromMemo,
   extractSettlementFromTransactionPayload,
   generateShortCode,
-  mergepaySettlementMemoSchema,
+  syncpaySettlementMemoSchema,
   parseSettlementMemo,
   sanitizeMemoInput,
   stellarTextMemoSchema,
@@ -37,8 +37,8 @@ import {
   validateShortCode,
 } from "./memoValidation";
 import {
-  isValidMergepayMemo,
-  MERGEPAY_MEMO_REGEX,
+  isValidSyncPayMemo,
+  SYNCPAY_MEMO_REGEX,
   verifyTransactionMemo,
 } from "./memo";
 
@@ -513,7 +513,7 @@ describe("extractSettlementFromTransactionPayload — Horizon payload parsing", 
     ).toBe(false);
   });
 
-  it("returns matched=false for a non-Mergepay memo but preserves the memo text", () => {
+  it("returns matched=false for a non-SyncPay memo but preserves the memo text", () => {
     const res = extractSettlementFromTransactionPayload({
       memo: "Personal gift",
     });
@@ -678,102 +678,102 @@ describe("verifyTransactionMemo — user-facing memo verification", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 7. isValidMergepayMemo
+// 7. isValidSyncPayMemo
 // ---------------------------------------------------------------------------
 
-describe("isValidMergepayMemo — regex-level validation", () => {
+describe("isValidSyncPayMemo — regex-level validation", () => {
   it("returns true for a well-formed MP: memo", () => {
-    expect(isValidMergepayMemo("MP:dinner-8f3a")).toBe(true);
+    expect(isValidSyncPayMemo("MP:dinner-8f3a")).toBe(true);
   });
 
   it("returns true for an uppercase short code (case-insensitive regex)", () => {
-    expect(isValidMergepayMemo("MP:DINNER-8F3A")).toBe(true);
+    expect(isValidSyncPayMemo("MP:DINNER-8F3A")).toBe(true);
   });
 
   it("returns true for a memo after trimming surrounding whitespace", () => {
-    expect(isValidMergepayMemo("  MP:settle-1234  ")).toBe(true);
+    expect(isValidSyncPayMemo("  MP:settle-1234  ")).toBe(true);
   });
 
   it("returns true for a numeric-only short code", () => {
-    expect(isValidMergepayMemo("MP:12345678")).toBe(true);
+    expect(isValidSyncPayMemo("MP:12345678")).toBe(true);
   });
 
   it("returns true for a memo at the exact 28-byte limit", () => {
     const maxCode = "a".repeat(MAX_SHORT_CODE_BYTES); // 25 'a'
-    expect(isValidMergepayMemo(`MP:${maxCode}`)).toBe(true);
+    expect(isValidSyncPayMemo(`MP:${maxCode}`)).toBe(true);
   });
 
   it("returns false for null", () => {
-    expect(isValidMergepayMemo(null)).toBe(false);
+    expect(isValidSyncPayMemo(null)).toBe(false);
   });
 
   it("returns false for undefined", () => {
-    expect(isValidMergepayMemo(undefined)).toBe(false);
+    expect(isValidSyncPayMemo(undefined)).toBe(false);
   });
 
   it("returns false for an empty string", () => {
-    expect(isValidMergepayMemo("")).toBe(false);
+    expect(isValidSyncPayMemo("")).toBe(false);
   });
 
   it("returns false for a memo without the MP: prefix", () => {
-    expect(isValidMergepayMemo("dinner-8f3a")).toBe(false);
-    expect(isValidMergepayMemo("xp:dinner-8f3a")).toBe(false);
+    expect(isValidSyncPayMemo("dinner-8f3a")).toBe(false);
+    expect(isValidSyncPayMemo("xp:dinner-8f3a")).toBe(false);
   });
 
   it("returns false for a memo with spaces in the short code", () => {
-    expect(isValidMergepayMemo("MP:dinner 8f3a")).toBe(false);
+    expect(isValidSyncPayMemo("MP:dinner 8f3a")).toBe(false);
   });
 
   it("returns false for a memo with special characters in the short code", () => {
-    expect(isValidMergepayMemo("MP:dinner@8f3a")).toBe(false);
-    expect(isValidMergepayMemo("MP:dinner.8f3a")).toBe(false);
-    expect(isValidMergepayMemo("MP:dinner_8f3a")).toBe(false);
+    expect(isValidSyncPayMemo("MP:dinner@8f3a")).toBe(false);
+    expect(isValidSyncPayMemo("MP:dinner.8f3a")).toBe(false);
+    expect(isValidSyncPayMemo("MP:dinner_8f3a")).toBe(false);
   });
 
   it("returns false for a short code exceeding the 25-byte budget", () => {
-    expect(isValidMergepayMemo(`MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`)).toBe(
+    expect(isValidSyncPayMemo(`MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`)).toBe(
       false
     );
   });
 
   it("returns false for a memo containing multi-byte UTF-8 chars in the code", () => {
-    expect(isValidMergepayMemo("MP:café-1")).toBe(false);
-    expect(isValidMergepayMemo("MP:naïve")).toBe(false);
+    expect(isValidSyncPayMemo("MP:café-1")).toBe(false);
+    expect(isValidSyncPayMemo("MP:naïve")).toBe(false);
   });
 });
 
 // ---------------------------------------------------------------------------
-// 8. MERGEPAY_MEMO_REGEX
+// 8. SYNCPAY_MEMO_REGEX
 // ---------------------------------------------------------------------------
 
-describe("MERGEPAY_MEMO_REGEX — structural format pattern", () => {
+describe("SYNCPAY_MEMO_REGEX — structural format pattern", () => {
   it("matches a standard MP: memo", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("MP:dinner-8f3a")).toBe(true);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:dinner-8f3a")).toBe(true);
   });
 
   it("matches an uppercase code (flag i)", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("MP:SETTLE-ABCD")).toBe(true);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:SETTLE-ABCD")).toBe(true);
   });
 
   it("matches a purely numeric short code", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("MP:123456")).toBe(true);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:123456")).toBe(true);
   });
 
   it("does not match a memo missing the MP: prefix", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("dinner-8f3a")).toBe(false);
+    expect(SYNCPAY_MEMO_REGEX.test("dinner-8f3a")).toBe(false);
   });
 
   it("does not match a memo with spaces", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("MP:dinner 8f3a")).toBe(false);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:dinner 8f3a")).toBe(false);
   });
 
   it("does not match a memo with special characters", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("MP:dinner@8f3a")).toBe(false);
-    expect(MERGEPAY_MEMO_REGEX.test("MP:dinner.8f3a")).toBe(false);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:dinner@8f3a")).toBe(false);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:dinner.8f3a")).toBe(false);
   });
 
   it("does not match an empty code after MP:", () => {
-    expect(MERGEPAY_MEMO_REGEX.test("MP:")).toBe(false);
+    expect(SYNCPAY_MEMO_REGEX.test("MP:")).toBe(false);
   });
 });
 
@@ -987,9 +987,9 @@ describe("stellarTextMemoSchema — Zod validation boundaries", () => {
   });
 });
 
-describe("mergepaySettlementMemoSchema — Zod MP: structure enforcement", () => {
+describe("syncpaySettlementMemoSchema — Zod MP: structure enforcement", () => {
   it("accepts a valid MP: settlement memo", () => {
-    expect(mergepaySettlementMemoSchema.safeParse("MP:dinner-8f3a").success).toBe(
+    expect(syncpaySettlementMemoSchema.safeParse("MP:dinner-8f3a").success).toBe(
       true
     );
   });
@@ -997,33 +997,33 @@ describe("mergepaySettlementMemoSchema — Zod MP: structure enforcement", () =>
   it("accepts the maximum-length 28-byte settlement memo", () => {
     const maxMemo = `MP:${"a".repeat(MAX_SHORT_CODE_BYTES)}`;
     expect(new TextEncoder().encode(maxMemo).length).toBe(28);
-    expect(mergepaySettlementMemoSchema.safeParse(maxMemo).success).toBe(true);
+    expect(syncpaySettlementMemoSchema.safeParse(maxMemo).success).toBe(true);
   });
 
   it("rejects a memo that is 1 byte over the 28-byte limit", () => {
     const over = `MP:${"a".repeat(MAX_SHORT_CODE_BYTES + 1)}`;
-    expect(mergepaySettlementMemoSchema.safeParse(over).success).toBe(false);
+    expect(syncpaySettlementMemoSchema.safeParse(over).success).toBe(false);
   });
 
   it("rejects a memo missing the MP: prefix", () => {
-    expect(mergepaySettlementMemoSchema.safeParse("dinner-8f3a").success).toBe(
+    expect(syncpaySettlementMemoSchema.safeParse("dinner-8f3a").success).toBe(
       false
     );
   });
 
   it("rejects MP: followed by nothing (empty code)", () => {
-    expect(mergepaySettlementMemoSchema.safeParse("MP:").success).toBe(false);
+    expect(syncpaySettlementMemoSchema.safeParse("MP:").success).toBe(false);
   });
 
   it("rejects a memo with a duplicate MP: prefix in the code", () => {
-    expect(mergepaySettlementMemoSchema.safeParse("MP:MP:dinner").success).toBe(
+    expect(syncpaySettlementMemoSchema.safeParse("MP:MP:dinner").success).toBe(
       false
     );
   });
 
   it("rejects a memo containing control characters", () => {
     expect(
-      mergepaySettlementMemoSchema.safeParse("MP:dinner\x00-8f3a").success
+      syncpaySettlementMemoSchema.safeParse("MP:dinner\x00-8f3a").success
     ).toBe(false);
   });
 });
@@ -1062,9 +1062,9 @@ describe("cross-validator byte-boundary consistency", () => {
 
     expect(validateMemo(maxMemo).valid).toBe(true);
     expect(stellarTextMemoSchema.safeParse(maxMemo).success).toBe(true);
-    expect(mergepaySettlementMemoSchema.safeParse(maxMemo).success).toBe(true);
+    expect(syncpaySettlementMemoSchema.safeParse(maxMemo).success).toBe(true);
     expect(parseSettlementMemo(maxMemo).valid).toBe(true);
-    expect(isValidMergepayMemo(maxMemo)).toBe(true);
+    expect(isValidSyncPayMemo(maxMemo)).toBe(true);
     expect(verifyTransactionMemo(maxMemo).severity).toBe("none");
   });
 
@@ -1074,9 +1074,9 @@ describe("cross-validator byte-boundary consistency", () => {
 
     expect(validateMemo(over).valid).toBe(false);
     expect(stellarTextMemoSchema.safeParse(over).success).toBe(false);
-    expect(mergepaySettlementMemoSchema.safeParse(over).success).toBe(false);
+    expect(syncpaySettlementMemoSchema.safeParse(over).success).toBe(false);
     expect(parseSettlementMemo(over).valid).toBe(false);
-    expect(isValidMergepayMemo(over)).toBe(false);
+    expect(isValidSyncPayMemo(over)).toBe(false);
     expect(verifyTransactionMemo(over).severity).toBe("invalid_length");
   });
 });
@@ -1121,10 +1121,10 @@ describe("full lifecycle round-trips", () => {
 
     // 7. High-level UI verification
     expect(verifyTransactionMemo(memo, shortCode).severity).toBe("none");
-    expect(isValidMergepayMemo(memo)).toBe(true);
+    expect(isValidSyncPayMemo(memo)).toBe(true);
 
     // 8. Zod schema acceptance
-    expect(mergepaySettlementMemoSchema.safeParse(memo).success).toBe(true);
+    expect(syncpaySettlementMemoSchema.safeParse(memo).success).toBe(true);
 
     // 9. Extraction from a Horizon-style payload
     const extracted = extractSettlementFromTransactionPayload({
@@ -1151,7 +1151,7 @@ describe("full lifecycle round-trips", () => {
     const memo = buildSettlementMemo(shortCode)!;
     expect(memo).not.toBeNull();
     expect(validateMemo(memo).valid).toBe(true);
-    expect(isValidMergepayMemo(memo)).toBe(true);
+    expect(isValidSyncPayMemo(memo)).toBe(true);
     expect(verifyTransactionMemo(memo, shortCode).severity).toBe("none");
     expect(detectMemoDeviations(memo, shortCode)).toHaveLength(0);
     expect(extractSettlementFromTransactionPayload({ memo }).matched).toBe(true);
@@ -1178,7 +1178,7 @@ describe("full lifecycle round-trips", () => {
     const memo = buildSettlementMemo(shortCode)!;
     expect(validateMemo(memo).valid).toBe(true);
     expect(parseSettlementMemo(memo).shortCode).toBe(shortCode);
-    expect(isValidMergepayMemo(memo)).toBe(true);
+    expect(isValidSyncPayMemo(memo)).toBe(true);
   });
 
   it("sanitizes a dirty Horizon memo and completes the extraction pipeline", () => {

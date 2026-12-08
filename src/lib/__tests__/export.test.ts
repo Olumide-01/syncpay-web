@@ -353,14 +353,14 @@ describe("matchesExportDateRange", () => {
 });
 
 describe("buildExportFilename", () => {
-  it("follows the mergepay-export-{group-id}-{timestamp}.csv pattern", () => {
+  it("follows the syncpay-export-{group-id}-{timestamp}.csv pattern", () => {
     const name = buildExportFilename(
       "grp-1",
       new Date("2024-05-01T12:00:00.000Z")
     );
     assert.equal(
       name,
-      "mergepay-export-grp-1-2024-05-01T12-00-00-000Z.csv"
+      "syncpay-export-grp-1-2024-05-01T12-00-00-000Z.csv"
     );
   });
 });
@@ -736,8 +736,8 @@ describe("buildHistoryExportFilename", () => {
   const now = new Date(2026, 8, 27, 13, 45, 7);
 
   it("names files with a slug and a local timestamp", () => {
-    assert.equal(buildHistoryExportFilename("Lagos Trip 2026!", "csv", now), "mergepay-lagos-trip-2026-history-20260927-134507.csv");
-    assert.equal(buildHistoryExportFilename("grp-1", "json", now), "mergepay-grp-1-history-20260927-134507.json");
+    assert.equal(buildHistoryExportFilename("Lagos Trip 2026!", "csv", now), "syncpay-lagos-trip-2026-history-20260927-134507.csv");
+    assert.equal(buildHistoryExportFilename("grp-1", "json", now), "syncpay-grp-1-history-20260927-134507.json");
   });
 
   it("falls back to 'group' when the name has no safe characters", () => {

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import type { SettlementAssetCode } from "@/lib/types";
 
 /**
- * Neobrutalist asset tag for the settlement assets Mergepay supports.
+ * Neobrutalist asset tag for the settlement assets SyncPay supports.
  *
  * Renders a compact, high-contrast badge that makes it obvious at a glance
  * which asset an amount is denominated in: XLM (the native asset) gets the

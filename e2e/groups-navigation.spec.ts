@@ -1,12 +1,12 @@
 import type { Page } from "@playwright/test";
-import { expect, signIn, test } from "./fixtures/mergepay";
+import { expect, signIn, test } from "./fixtures/syncpay";
 
 /**
  * Group creation, dashboard navigation and the groups pages' basic
  * interactions (#723).
  *
  * Every test signs in through the mocked wallet and talks only to the
- * per-test fake in `fixtures/mergepay.ts`, so tests share no state and need
+ * per-test fake in `fixtures/syncpay.ts`, so tests share no state and need
  * no backend. After sign-in everything navigates client-side: the session
  * token is memory-only, and a full page load would drop it.
  */
