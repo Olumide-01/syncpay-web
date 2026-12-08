@@ -2,6 +2,10 @@
 
 Thanks for helping build an open-source, Stellar-native public good!
 
+SyncPay is **applying to the [Drips / Stellar Wave](https://www.drips.network/wave)
+grant program**, so many issues are labelled with a complexity and may be rewarded
+during a Wave. See [`DRIPS_WAVE.md`](DRIPS_WAVE.md) and [`docs/FUNDING.md`](docs/FUNDING.md).
+
 ## Coding standards
 
 - TypeScript everywhere, `strict` mode. No `any` without a clear reason.

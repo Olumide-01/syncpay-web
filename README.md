@@ -12,7 +12,8 @@ and small communities.
 [API repo](https://github.com/syncpay/syncpay-api)
 
 ![CI](https://github.com/syncpay/syncpay-web/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/github/license/syncpay/syncpay-web)
+![License](https://img.shields.io/badge/license-MIT-green)
+[![Drips Wave](https://img.shields.io/badge/applying-Drips%20Wave-blue)](https://www.drips.network/wave)
 ![Vercel](https://img.shields.io/badge/deployed-vercel-black)
 
 </div>
@@ -28,6 +29,16 @@ logic and Stellar submission live in [`syncpay-api`](https://github.com/syncpay/
 > Stellar payments (with a `MP:<code>` memo per expense), balances clear in XLM or
 > USDC over trustlines, and fiat on/off-ramp uses SEP-24 anchors. Keys never leave the
 > user's wallet.
+
+## Support this project
+
+SyncPay is an independent, open-source public good and is **applying to the
+[Drips / Stellar Wave](https://www.drips.network/wave) grant program.**
+
+- Grant funds go to maintenance, security review, tests, accessibility, and docs.
+- Project ownership is verifiable on-chain via [`FUNDING.json`](FUNDING.json).
+- How funding is used and the roadmap: [`docs/FUNDING.md`](docs/FUNDING.md).
+- Maintainers: see the [Drips Wave runbook](DRIPS_WAVE.md).
 
 ## Why Stellar
 

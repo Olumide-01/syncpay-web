@@ -1,0 +1,10 @@
+# SyncPay is an independent open-source public good.
+# Development is supported through the Drips / Stellar Wave grant program.
+#
+# Drips reads FUNDING.json at the repo root to verify on-chain ownership when the
+# maintainer claims the project. The links below are shown on the GitHub repo.
+custom:
+  - "https://www.drips.network/wave"
+  - "https://docs.drips.network/wave/"
+# Once a GitHub Sponsors org handle is live, add it here:
+# github: [syncpay]
