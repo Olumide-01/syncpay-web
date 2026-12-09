@@ -14,8 +14,8 @@ Stellar payment (XLM or a stablecoin like USDC), the payer signs it in
 their own wallet, and it clears in seconds for a fraction of a cent.
 
 Two repos make up the product:
-[`syncpay-web`](https://github.com/syncpay/syncpay-web) is the Next.js
-14 frontend, [`syncpay-api`](https://github.com/syncpay/syncpay-api) is
+[`syncpay-web`](https://github.com/Olumide-01/syncpay-web) is the Next.js
+14 frontend, while the companion `syncpay-api` is
 the Fastify backend that builds transactions, validates signed XDRs, and
 talks to Horizon. Keys never leave the user's wallet — the API only ever
 builds *unsigned* transactions. The one private key the server holds is

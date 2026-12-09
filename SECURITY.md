@@ -1,9 +1,9 @@
 # Security Policy
 
-SyncPay-web is the frontend for [SyncPay](https://github.com/syncpay/syncpay-web),
+SyncPay-web is the frontend for [SyncPay](https://github.com/Olumide-01/syncpay-web),
 a Stellar-native group settlement app. This document covers the reporting process and
 what is considered in scope for **this repository only**. For API/backend issues, use
-the security policy in [`syncpay-api`](https://github.com/syncpay/syncpay-api).
+the security policy of the companion `syncpay-api` backend.
 
 ## Supported versions
 
@@ -59,8 +59,8 @@ Please report vulnerabilities in any of these areas:
   [`stellar/freighter`](https://github.com/stellar/freighter).
 - **Vulnerabilities in `syncpay-api`** (auth, SEP-10 challenge issuance, XDR
   construction, Horizon submission, DB, rate limiting). Please open a report on
-  [`syncpay-api`](https://github.com/syncpay/syncpay-api) instead — that repo
-  has its own security policy.
+  the companion `syncpay-api` repository instead — it has its own security
+  policy.
 - **Vulnerabilities in the Stellar network, Horizon, SDF anchors, or public
   RPC providers.**
 - **Testnet-only griefing** where the same behavior on mainnet requires user
@@ -75,7 +75,7 @@ Please report vulnerabilities in any of these areas:
 **Please do not open a public GitHub Issue for a live vulnerability.**
 
 Use GitHub's private vulnerability reporting:
-[**Report a vulnerability**](https://github.com/syncpay/syncpay-web/security/advisories/new).
+[**Report a vulnerability**](https://github.com/Olumide-01/syncpay-web/security/advisories/new).
 
 Include:
 

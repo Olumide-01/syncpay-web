@@ -6,7 +6,7 @@ You run two repos side by side: the API (`syncpay-api`) and the web app
 ## Backend
 
 ```bash
-git clone https://github.com/syncpay/syncpay-api.git
+git clone <syncpay-api-repo-url>   # companion API repo, provided separately
 cd syncpay-api
 npm install
 cp .env.example .env
@@ -26,7 +26,7 @@ advancing to `settled`.
 ## Frontend, in a second terminal
 
 ```bash
-git clone https://github.com/syncpay/syncpay-web.git
+git clone https://github.com/Olumide-01/syncpay-web.git
 cd syncpay-web
 npm install
 cp .env.example .env.local

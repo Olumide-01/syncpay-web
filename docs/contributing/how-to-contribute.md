@@ -2,10 +2,10 @@
 
 SyncPay is two open-source repos, both taking contributions:
 
-- [`syncpay-api`](https://github.com/syncpay/syncpay-api) — the Fastify
+- `syncpay-api` (companion backend) — the Fastify
   backend: transaction building, XDR validation, the settlement engine,
   Horizon submission.
-- [`syncpay-web`](https://github.com/syncpay/syncpay-web) — the Next.js
+- [`syncpay-web`](https://github.com/Olumide-01/syncpay-web) — the Next.js
   frontend and this docs folder.
 
 To contribute:
