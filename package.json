@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run && tsx --test src/lib/__tests__/*.test.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "wave:issues": "node scripts/wave-create-issues.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
