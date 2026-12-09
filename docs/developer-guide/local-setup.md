@@ -1,13 +1,13 @@
 # Local Setup
 
-You run two repos side by side: the API (`syncpay-api`) and the web app
+You run two repos side by side: the API (`mergepay-api`) and the web app
 (`syncpay-web`). Start the API first — the web app is useless without it.
 
 ## Backend
 
 ```bash
-git clone <syncpay-api-repo-url>   # companion API repo, provided separately
-cd syncpay-api
+git clone https://github.com/mergepay/mergepay-api.git
+cd mergepay-api
 npm install
 cp .env.example .env
 npm run gen:sep10key        # generates a signing key — paste it into .env as SEP10_SIGNING_SECRET

@@ -15,7 +15,7 @@ their own wallet, and it clears in seconds for a fraction of a cent.
 
 Two repos make up the product:
 [`syncpay-web`](https://github.com/Olumide-01/syncpay-web) is the Next.js
-14 frontend, while the companion `syncpay-api` is
+14 frontend, while the [API](https://github.com/mergepay/mergepay-api) is
 the Fastify backend that builds transactions, validates signed XDRs, and
 talks to Horizon. Keys never leave the user's wallet — the API only ever
 builds *unsigned* transactions. The one private key the server holds is

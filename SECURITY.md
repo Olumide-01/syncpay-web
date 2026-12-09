@@ -3,7 +3,7 @@
 SyncPay-web is the frontend for [SyncPay](https://github.com/Olumide-01/syncpay-web),
 a Stellar-native group settlement app. This document covers the reporting process and
 what is considered in scope for **this repository only**. For API/backend issues, use
-the security policy of the companion `syncpay-api` backend.
+the security policy in the [API repo](https://github.com/mergepay/mergepay-api).
 
 ## Supported versions
 
@@ -57,10 +57,10 @@ Please report vulnerabilities in any of these areas:
 - **Vulnerabilities in Freighter itself**, or in any other browser wallet
   extension. Report those upstream to
   [`stellar/freighter`](https://github.com/stellar/freighter).
-- **Vulnerabilities in `syncpay-api`** (auth, SEP-10 challenge issuance, XDR
+- **Vulnerabilities in the API** (auth, SEP-10 challenge issuance, XDR
   construction, Horizon submission, DB, rate limiting). Please open a report on
-  the companion `syncpay-api` repository instead — it has its own security
-  policy.
+  the [API repo](https://github.com/mergepay/mergepay-api) instead — it has its
+  own security policy.
 - **Vulnerabilities in the Stellar network, Horizon, SDF anchors, or public
   RPC providers.**
 - **Testnet-only griefing** where the same behavior on mainnet requires user

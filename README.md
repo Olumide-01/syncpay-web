@@ -9,7 +9,7 @@ transparent, auditable, low-fee on-chain payments for friends, roommates, trips,
 and small communities.
 
 [Web repo](https://github.com/Olumide-01/syncpay-web) ·
-API: `syncpay-api` (companion backend)
+[API repo](https://github.com/mergepay/mergepay-api)
 
 ![CI](https://github.com/Olumide-01/syncpay-web/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -23,8 +23,7 @@ API: `syncpay-api` (companion backend)
 This is the **frontend** — a Next.js 14 app with a bold neobrutalist design system.
 It handles wallet login (SEP-10 via Freighter), group & expense management, on-chain
 settlement, treasury mode, anchor on/off-ramp, and transparent history. All business
-logic and Stellar submission live in the companion `syncpay-api` backend
-(provided separately).
+logic and Stellar submission live in the [API repo](https://github.com/mergepay/mergepay-api).
 
 > **Built on Stellar.** Login is SEP-10 wallet auth, settlements are real on-chain
 > Stellar payments (with a `MP:<code>` memo per expense), balances clear in XLM or

@@ -490,6 +490,14 @@ function Footer() {
           >
             <Github className="h-4 w-4" /> Web
           </a>
+          <a
+            href="https://github.com/mergepay/mergepay-api"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-lime transition-colors"
+          >
+            <Github className="h-4 w-4" /> API
+          </a>
         </div>
       </div>
     </footer>

@@ -2,7 +2,7 @@
 
 SyncPay is two open-source repos, both taking contributions:
 
-- `syncpay-api` (companion backend) — the Fastify
+- [`mergepay-api`](https://github.com/mergepay/mergepay-api) — the Fastify
   backend: transaction building, XDR validation, the settlement engine,
   Horizon submission.
 - [`syncpay-web`](https://github.com/Olumide-01/syncpay-web) — the Next.js
@@ -10,7 +10,7 @@ SyncPay is two open-source repos, both taking contributions:
 
 To contribute:
 
-1. Fork the relevant repo — `syncpay-api` for backend work, `syncpay-web`
+1. Fork the relevant repo — `mergepay-api` for backend work, `syncpay-web`
    for frontend or docs.
 2. Read that repo's `CONTRIBUTING.md` first. It has the branch naming
    (`feat/`, `fix/`, `docs/`), the conventional commit format, and the PR

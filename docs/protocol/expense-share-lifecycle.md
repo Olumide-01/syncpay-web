@@ -5,7 +5,7 @@ database its `status` field moves through three states — `pending`,
 `settling`, `settled` — with a fourth state (`failed`) living on the
 `Settlement` record, not the share. The names below are the exact string
 values stored in Postgres (`expense_shares.status` in the
-companion API's `schema.prisma`).
+[API's `schema.prisma`](https://github.com/mergepay/mergepay-api/blob/main/prisma/schema.prisma)).
 
 ## `pending`
 An expense is created in a group (`POST /groups/:id/expenses`) with an

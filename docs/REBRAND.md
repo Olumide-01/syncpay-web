@@ -6,15 +6,14 @@ that must be renamed to match, or links in the repo will point at the old names.
 
 ## GitHub
 
-- [ ] Rename the org (if applicable) or create `syncpay`.
-- [ ] Rename the web repo (redirects are kept):
-      `gh repo rename syncpay-web --repo <org>/mergepay-web`
-- [ ] Rename the API repo:
-      `gh repo rename syncpay-api --repo <org>/mergepay-api`
-- [ ] Update the local remote:
-      `git remote set-url origin <new-url>`
-- [ ] Re-check badges + links in `README.md`, `SECURITY.md`, `docs/**`.
-- [ ] Re-run `gh repo edit --add-topic …` if topics were dropped on rename.
+- [x] Web repo renamed: `Olumide-01/mergepay-web` → `Olumide-01/syncpay-web`
+      (GitHub keeps redirects for the old URL).
+- [x] Local remote updated to the new URL.
+- [x] Badges + links in `README.md`, `SECURITY.md`, `docs/**`, and the landing
+      page point at the renamed web repo.
+- [ ] API repo intentionally stays `mergepay/mergepay-api` (not renamed);
+      links point there because that is where the backend actually lives.
+- [ ] Optional, needs org admin: rename `mergepay/mergepay-*` → `syncpay-*`.
 - [ ] Re-create the `v0.1.0` release (download URLs include the repo name).
 
 ## Domains / deploy
@@ -32,7 +31,7 @@ that must be renamed to match, or links in the repo will point at the old names.
 ## Protocol (do NOT rename silently)
 
 - [ ] `SETTLEMENT_MEMO_PREFIX` remains `"MP:"`. It is written into on-chain
-      memos and matched by `syncpay-api`. Only change it with a coordinated
+      memos and matched by the API backend. Only change it with a coordinated
       backend migration that keeps accepting `MP:` for existing transactions.
 - [ ] SEP-10 home domain changes only when the API is redeployed on the new domain.
 
